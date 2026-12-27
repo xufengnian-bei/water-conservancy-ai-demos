@@ -5,6 +5,7 @@
 - **在线演示门户（GitHub Pages）**：https://xufengnian-bei.github.io/water-conservancy-ai-demos/
   - [ALG-01 河道浑浊度分级监测](https://xufengnian-bei.github.io/water-conservancy-ai-demos/01_river_turbidity_monitoring/)
   - [ALG-02 周边降雨量级识别](https://xufengnian-bei.github.io/water-conservancy-ai-demos/02_rainfall_intensity_recognition/)
+  - [ALG-03 易淹区水情态势监测](docs/03_flood_prone_area_monitoring/index.html)
 
 ## 目录结构
 
@@ -16,7 +17,8 @@
 ├── .agents/skills/water-conservancy-ui/ # 水利工程监测前端设计 Skill
 ├── docs/                               # GitHub Pages 多算法演示门户与静态工作台
 ├── 01_river_turbidity_monitoring/      # ALG-01 河道浑浊度分级监测
-└── 02_rainfall_intensity_recognition/  # ALG-02 周边降雨量级识别
+├── 02_rainfall_intensity_recognition/  # ALG-02 周边降雨量级识别
+└── 03_flood_prone_area_monitoring/     # ALG-03 易淹区水情态势监测
 ```
 
 ## 协作准则

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-03 易淹区水情态势监测 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="flood.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../index.html" class="home" title="返回门户首页">{{logo}}算法能力库</a><span class="slash">/</span>
+  <h1><code>ALG-03</code> 易淹区水情态势监测</h1>
+  <span class="device">SegFormer B0 + CLIP ViT-B/32 · {{device}}</span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="水情工作台">
+  <a href="#monitor">态势监测<span class="long">与告警联动</span></a>
+  <a href="#ledger">险情<span class="long">事件</span>台账</a>
+  <a href="#sources"><span class="long">真实</span>片段<span class="long">分项</span>验证</a>
+  <a href="#upload"><span class="long">在线</span>传图试算</a>
+</nav></div>
+<main class="wrap board">
+<section id="monitor">
+  <div class="columns">
+    <div class="panel viewer">
+      <div class="between viewer-head">
+        <div class="switch" id="views">
+          <button aria-pressed="true">原始画面</button><button>积水分割掩膜</button><button>淹没扩张对比</button>
+        </div>
+        <small>768 × 432　<time id="stamp"></time></small>
+      </div>
+      <figure>
+        <video id="video" playsinline muted preload="auto" data-src="flood_situation_demo.mp4" aria-label="水情演进综合演示视频"></video>
+        <canvas id="layer" width="768" height="432"></canvas>
+        <figcaption id="legend" hidden></figcaption>
+      </figure>
+      <div class="transport">
+        <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M6 4v16L20 12Z"/></svg></button>
+        <input type="range" id="seek" aria-label="定位视频时间" min="0" step="0.01" value="0">
+        <code id="elapsed"></code>
+        <button id="replay" title="从头播放" aria-label="从头播放"><svg viewBox="0 0 24 24"><path d="M3 4v6h6 M3 10a9 9 0 1 1 1 7"/></svg></button>
+      </div>
+      <div class="between"><h2>水情演进回放</h2><small>多地实拍拼接 · 模拟时钟</small></div>
+      <div class="samples" id="stages"></div>
+    </div>
+    <aside class="panel analysis">
+      <div class="between"><h2>低洼区淹没面积占比</h2><small>{{device}} 实测预计算</small></div>
+      <div class="between reading">
+        <div class="score"><span id="area"></span><small> %</small></div>
+        <div class="designation"><b id="grade"></b><span id="alert" class="badge"></span></div>
+      </div>
+      <div id="meter"><i></i></div><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div class="metrics">
+        <div>全图积水占比<strong id="water"></strong></div><div>扩张速率<strong id="rate"></strong></div>
+        <div>CLIP 语义评分<strong id="clip"></strong></div><div>综合险情指数<strong id="score"></strong></div>
+      </div>
+      <div id="banner"><b id="response"></b><p id="advice"></p></div>
+      <div class="between duty"><h2>险情追踪</h2><a href="#ledger">查看事件台账 →</a></div>
+      <div id="event"></div>
+      <div class="between downloads"><b>值守报告</b><div><a class="action" href="report.json" download>导出 JSON</a> <a class="action" href="report.csv" download>导出 CSV</a></div></div>
+    </aside>
+  </div>
+  <div class="panel timeline">
+    <div class="between"><h2>淹没面积与险情变化趋势</h2>
+      <div class="keys"><span>低洼区占比 (%)</span><span>险情指数 (分)</span></div>
+    </div>
+    <canvas id="chart" aria-label="点击趋势图定位回放"></canvas>
+    <div class="between"><small>点击曲线定位视频 · <span id="interval"></span></small><button class="action" id="peak">定位面积峰值</button></div>
+  </div>
+  <details class="guide"><summary>判读方法与适用边界</summary>
+    <p>SegFormer 融合彩色和灰度视图。顶部四分之一区域不参与分割，底部固定带及道路、地面和水体构成低洼关注区。蓝色为分割水体，橙色为相对前一采样窗新增的像素。全图占比以整幅图为分母。</p>
+    <p>综合险情指数由面积得分、CLIP 语义分和快速扩张加分计算，取最近四窗均值。连续两窗有险或正常后确认发生或解除，时间回溯到第一窗。</p>
+    <div id="rules"></div>
+    <p>视频由不同地点的实拍节选拼接。切镜、相机移动、反光和遮挡可造成误检与面积跳变。扩张速率是每秒变化的百分点，不能用于推算真实涨水速度。<a href="#sources">查看实拍原作及授权</a></p>
+  </details>
+</section>
+<section id="ledger" hidden>
+  <div class="panel"><div class="between"><h2>险情事件台账</h2><div><a class="action" href="report.json" download>导出 JSON</a> <a class="action" href="report.csv" download>导出 CSV</a></div></div>
+    <p class="caption">点击事件或日志行回看对应画面。单窗扩张速率达到 <code id="rapid"></code> 时单独记录。切镜可导致速率突变。</p>
+    <div class="scroll"><table><thead><tr><th>事件编号</th><th>发生 (s)</th><th>解除 (s)</th><th>持续 (s)</th><th>峰值 (%)</th><th>峰时 (s)</th><th>最大扩张 (%/s)</th><th>最高等级</th><th>告警</th></tr></thead><tbody id="events"></tbody></table></div>
+  </div>
+  <div class="panel"><h2>告警联动时间线</h2><div id="logs"></div></div>
+  <details class="guide"><summary>逐窗监测记录</summary><div class="scroll"><table><thead><tr><th>时间 (s)</th><th>低洼区 (%)</th><th>全图 (%)</th><th>扩张 (%/s)</th><th>语义 (分)</th><th>综合 (分)</th><th>工况</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+<section id="sources" hidden>
+  <div class="section-title"><h2>真实片段分项验证</h2><small>{{device}} 实测预计算 · 指标为各段独立推理的逐窗均值</small></div>
+  <div id="clips" class="columns equal"></div>
+  <details class="guide" open><summary>Wikimedia Commons 原作与许可</summary>
+    <p>各段截取原作前 4 秒，静音、缩放裁切并转码，保留原许可。综合拼接、时钟及分析叠图按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 发布。</p>
+    <div id="credits"></div>
+  </details>
+</section>
+<section id="upload" hidden>
+  <div class="columns"><div class="panel" id="zone">
+    <div class="between viewer-head"><h2>上传低洼路段照片</h2><button id="choose" class="action">选择图片</button></div>
+    <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+    <button class="drop" id="drop"><strong>点击或拖入照片</strong><span>JPG / PNG / WebP · 仅在本机处理</span></button>
+    <canvas id="photo" hidden></canvas><p id="error" role="alert"></p>
+  </div>
+  <aside class="panel"><div class="between"><h2>疑似积水占比</h2><span class="local">浏览器端轻量估算</span></div>
+    <div class="score reading" id="estimate">—</div>
+    <label for="sensitivity">识别灵敏度　<code id="svalue"></code></label><input type="range" min="0" max="100" value="50" id="sensitivity">
+    <label><input type="checkbox" id="paint" checked> 叠加蓝色候选区域</label>
+    <p class="hint">对画面下方 60% 区域检测低纹理、低饱和或偏蓝像素。干燥路面、阴影和反光也可能被选中。上传照片不会离开浏览器。</p>
+    <p class="warning">此处没有运行 SegFormer 或 CLIP，不生成防汛告警。请使用本地 Gradio 工具分析视频。</p>
+  </aside></div>
+</section>
+</main>
+<footer class="wrap"><span>{{disclaimer}}</span><a href="#sources">实拍来源与许可 ↗</a></footer>
+<script id="dataset" type="application/json">{{data}}</script>
+<script src="flood.js"></script>
+</body></html>

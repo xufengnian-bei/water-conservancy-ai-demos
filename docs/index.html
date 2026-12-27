@@ -13,7 +13,7 @@
   <path d="M5 22q3-3 7 0t7 0t7 0t5 0M5 27q3-3 7 0t7 0t7 0t5 0" stroke="white" stroke-width="2"/>
 </svg>
 <h1>水利智能监测算法能力库</h1>
-  <span class="device">已上线 <b id="count"></b> 项算法</span>
+  <span class="device">已上线 <b id="count">3</b> 项算法</span>
   <a class="repo" href="https://github.com/xufengnian-bei/water-conservancy-ai-demos" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>源码仓库</a>
 </div></header>
@@ -27,7 +27,7 @@
     <article data-domain="水环境监测">
       <div class="cover">
         <img src="01_river_turbidity_monitoring/assets/blue_pools.jpg" alt="新西兰马卡罗拉蓝池溪流">
-        <code>ALG-01</code><span class="state">已上线</span>
+        <code>ALG-01</code><span class="state">已验收上线</span>
         <a class="source" href="https://commons.wikimedia.org/wiki/File:Blue_Pool_Track_MRD_09.jpg">Mike Dickison · CC BY 4.0</a>
       </div>
       <div class="intro">
@@ -40,7 +40,7 @@
     <article data-domain="防汛与气象">
       <div class="cover">
         <img src="02_rainfall_intensity_recognition/cover.jpg" alt="户外降雨实拍">
-        <code>ALG-02</code><span class="state">已上线</span>
+        <code>ALG-02</code><span class="state">已验收上线</span>
         <a class="source" href="02_rainfall_intensity_recognition/index.html#sources">实拍来源与许可 ↗</a>
       </div>
       <div class="intro">
@@ -50,12 +50,25 @@
           <a class="primary" href="02_rainfall_intensity_recognition/index.html">进入交互工作台 <span>→</span></a></div>
       </div>
     </article>
+    <article data-domain="防汛与气象">
+      <div class="cover">
+        <img src="03_flood_prone_area_monitoring/cover.jpg" alt="广义市街道淹没实拍">
+        <code>ALG-03</code><span class="state">已验收上线</span>
+        <a class="source" href="03_flood_prone_area_monitoring/index.html#sources">实拍来源与许可 ↗</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>防汛与气象</span><h3>易淹区水情态势监测</h3></div>
+        <p>分割低洼路段积水，追踪淹没范围与扩张速率，记录险情起止并联动分级告警。</p>
+        <div class="between"><div class="stats"><span><b>4</b> 段实拍</span><span><b>4</b> 级险情</span></div>
+          <a class="primary" href="03_flood_prone_area_monitoring/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
     <div class="planned" data-domain="河湖岸线">
-      <code>ALG-03</code><b>河道漂浮物智能识别</b><span class="long">河湖岸线</span><small>规划中</small>
+      <code>ALG-04</code><b>河道漂浮物智能识别</b><span class="long">河湖岸线</span><small>规划中</small>
     </div>
   </div>
 </main>
-<footer class="wrap">影像分析仅供巡查与防汛值守参考。浑浊度、降雨量等水文数据须以现场仪器实测为准。</footer>
+<footer class="wrap">影像分析仅供巡查与防汛值守参考。浑浊度、降雨量、水深等水文数据须以现场仪器实测为准。</footer>
 <script>
 const entries = document.querySelectorAll("[data-domain]");
 document.querySelector("#count").textContent = document.querySelectorAll(".catalog article").length;
