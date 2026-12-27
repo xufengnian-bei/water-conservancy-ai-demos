@@ -1,0 +1,130 @@
+/* 水利展示页面 */
+body, gradio-app, .gradio-container {
+  background: #f1f6f8 !important;
+  --body-text-color:#153347; --block-label-text-color:#365668; --block-background-fill:#fff;
+  --block-border-color:#dae5ea; --button-primary-background-fill:#007e7a;
+  --button-primary-background-fill-hover:#006860; --button-primary-text-color:white;
+  --button-secondary-background-fill:#edf5f6; --button-secondary-text-color:#145969;
+  --body-text-color-subdued:#52697b; --input-background-fill:white;
+  --panel-background-fill:white; --background-fill-primary:white; --background-fill-secondary:#f2f7f9;
+  --border-color-primary:#dbe7ed; --border-color-accent:#00847c;
+  color-scheme:light;
+}
+.gradio-container {max-width:none !important; padding:0 28px 24px !important}
+.gradio-container .main.fillable {max-width:1220px !important; padding:0 !important; margin:auto !important}
+.gradio-container .html-container, .gradio-container .html-container > div {padding:0 !important}
+.gradio-container .html-container {overflow:visible !important}
+.gradio-container h1, .gradio-container h2 {margin:0 !important; padding:0 !important; font-weight:650 !important; line-height:1.45 !important}
+.gradio-container h2 {font-size:17px !important; color:#12384a !important}
+.masthead {
+  display:flex; align-items:center; gap:15px; height:80px; color:white;
+  background:#0a364c;
+  box-shadow:0 0 0 100vmax #0a364c; clip-path:inset(0 -100vmax);
+}
+.masthead::after {content:""; position:absolute; width:100%;height:100%;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 74% -330%, transparent 0px 16px,#76dded22 17px,transparent 18px);
+  mask-image:linear-gradient(90deg,transparent 38%,#000 68%,transparent 98%)}
+.masthead h1 {font-size:23px !important; color:white !important; letter-spacing:1px}
+.masthead .edition {padding-left:18px; border-left:1px solid #ffffff55; color:#bcd7e3; letter-spacing:1.6px}
+.hardware {margin-left:auto; display:flex; gap:10px;align-items:center;font-size:13px; color:#e2ffff !important}
+.hardware i,.guide i {display:inline-block;width:8px;height:8px;border-radius:50%}
+.hardware i {background:#5bf3b6;box-shadow:0 0 0 4px #4affbf22}
+#modes .tabitem {padding:0 !important; border:0 !important}
+#modes .tab-wrapper {border:none; margin:0; padding:0}
+#modes > .tab-wrapper {border-bottom:1px solid #d2e0e6; margin-bottom:20px}
+#modes [role=tab] {border:0; background:none; border-bottom:3px solid transparent; padding:10px 14px; border-radius:0; margin:0; color:#506879;font-size:14px}
+#modes > .tab-wrapper button[role=tab] {font-size:16px; padding:10px 23px 15px; font-weight:600}
+#modes button[role=tab]:hover {color:#086d70; background:#e5f3f4}
+#modes button[role=tab][aria-selected=true] {color:#007d76; border-bottom-color:#008b80; font-weight:650}
+#modes .viewer, #modes .result, #modes .sample-panel, #modes .source, #modes .sequence,.guide {
+  background:white; border:1px solid #dce6eb; border-radius:15px; padding:20px; box-shadow:0 3px 8px #123d501f;
+}
+#modes .viewer {position:relative; padding:12px 18px 15px; gap:10px}
+#modes .preview-tabs .tab-wrapper {margin-bottom:13px}
+#modes .viewer .upload {position:absolute;right:18px;top:14px; width:125px !important; min-width:0 !important; z-index:3;
+  font-size:14px; border-radius:8px; height:36px; font-weight:600}
+#modes .preview {border:0; border-radius:9px; background:#eff4f6; aspect-ratio:16/9}
+#modes .preview img {object-fit:contain; height:100%; width:100%}
+.caption,.meta,.section-heading span,.footnote,.guide p {font-size:13px; color:#607788 !important; line-height:1.7}
+#modes .result {padding:20px 26px 23px; gap:8px}
+#modes .result-title {flex-grow:0; align-items:center; flex-wrap:nowrap; gap:5px}
+#modes .download, #modes .download button {background:#e6f4f2;color:#007268; font-weight:600; font-size:13px; border:none; height:32px; border-radius:7px}
+#modes .download:hover {background:#d5eee9}
+.analysis {font-variant-numeric:tabular-nums; color:#15384f}
+.score-row,.ticks,.section-heading {display:flex;align-items:center;justify-content:space-between}
+.score-row {margin-top:10px}
+.value {font:650 54px/1.25 Arial,sans-serif; letter-spacing:-1.5px; color:#0b344b}
+.unit {font:16px Arial,sans-serif;color:#718797 !important}
+.badge {border-radius:8px;padding:6px 13px; font-weight:650; color:color-mix(in srgb,var(--level) 60%,#351d00) !important;
+  background:color-mix(in srgb,var(--level) 16%,white); display:flex; align-items:center; gap:8px}
+.badge::before {content:""; background:var(--level); border-radius:50%; width:8px; height:8px}
+.grade-name {font-weight:600; font-size:18px; line-height:1.5}
+.spectrum {display:flex; position:relative;gap:3px;height:9px; margin:26px 0 8px}
+.spectrum span {flex:1; border-radius:2px}
+.spectrum b {position:absolute; width:5px; height:19px; background:#143749; box-shadow:0 0 0 2px #fff;border-radius:5px; top:-5px; transform:translateX(-50%)}
+.ticks {color:#708391 !important; font-size:12px}
+.numbers,.optical {display:grid; grid-template-columns:repeat(3,1fr);margin:24px 0; padding:19px 0; border-block:1px solid #e2eaee; color:#526c7c !important; font-size:13px}
+.numbers div:not(:first-child) {padding-left:20px;border-left:1px solid #e2eaee}
+.numbers strong,.optical strong {display:block; font:600 23px/1.3 Arial,sans-serif; color:#11364a; margin-top:7px}
+.sub-score {display:grid; grid-template-columns:84px 1fr 43px; align-items:center; color:#476477; margin-top:14px}
+.sub-score div {background:#eaf0f4; border-radius:4px}
+.sub-score div span {display:block; height:7px;border-radius:4px}
+.sub-score strong {text-align:right; color:#1b425a}
+.analysis .meta,.notice {margin-top:16px}
+.notice {background:#fff6dc;color:#835317 !important;padding:12px;border-radius:8px}
+.section-heading {justify-content:flex-start; gap:16px}
+#modes .sample-panel {padding:17px 20px 19px; gap:14px}
+#modes .samples {gap:14px; display:grid; grid-template-columns:repeat(5,1fr)}
+#modes button.sample {padding:0 0 10px; border-radius:9px; background:#fff; color:#264253; box-shadow:none; border:1px solid #dce5ea;
+  flex-direction:column; gap:9px; font-size:14px; font-weight:600; overflow:hidden; transition:box-shadow .18s,border-color .18s}
+#modes button.sample img {width:100%;height:clamp(70px,7vw,98px);object-fit:cover;margin:0}
+#modes button.sample:hover,#modes button.sample:focus {border-color:#048b86;box-shadow:0 0 0 2px #048b8633}
+.guide {padding:28px}
+.guide > div {display:flex;align-items:center;gap:16px; padding:18px 0; border-bottom:1px solid #e1eaf0}
+.guide b {min-width:45px}
+.guide span {flex:1}
+.guide p {padding-top:20px !important}
+.records {overflow:auto; max-height:430px}
+.records table {width:100%; text-align:left; font-size:14px;border-collapse:collapse}
+.gradio-container .records :is(td,th) {padding:10px 15px; border:0; border-bottom:1px solid #e0ebef; overflow-wrap:anywhere}
+.records th {background:#eaf4f5;white-space:nowrap;position:sticky;top:0}
+.optical {grid-template-columns:repeat(6,1fr);border:0; margin:0; gap:14px}
+.optical strong {font-size:18px}
+.gradio-container .records table {border:none}
+.viewer:has([role="tab"]:nth-child(2)[aria-selected="true"]) .caption::after {content:"青色区域为有效采样区"; float:right;color:#00756d}
+.viewer:has([role="tab"]:nth-child(3)[aria-selected="true"]) .caption::after {content:"局部光学响应　低　　　　　高"; float:right; background:linear-gradient(to right,#159569, #008fc2, #e5b51c, #ef802e, #dc4247) no-repeat right 17px center / 55px 7px}
+.footnote {text-align:center; margin:0 auto 8px}
+@media(max-width:960px) {
+  .gradio-container {padding:0 15px 16px !important}
+  .edition {display:none}
+  #modes .result {padding:18px}
+  .numbers div:not(:first-child) {padding-left:10px}
+  .numbers {font-size:12px}
+  .numbers strong {font-size:19px}
+  #modes .samples {gap:8px}
+  #modes button.sample {font-size:12px}
+  .optical {grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:850px) {
+  #modes .workspace {flex-direction:column}
+  #modes .workspace > div {min-width:0!important}
+  .hardware {font-size:11px}
+}
+@media(max-width:640px) {
+  .gradio-container {padding:0 10px 12px!important}
+  .masthead {gap:8px; height:64px}
+  .masthead svg {width:31px}
+  .masthead h1 {font-size:18px !important}
+  .hardware {display:none}
+  #modes > .tab-wrapper button[role=tab] {font-size:14px; padding:6px 14px 12px}
+  #modes .viewer,#modes .source,#modes .sample-panel,#modes .sequence {padding:10px}
+  #modes [role=tab] {font-size:13px;padding:8px}
+  #modes .viewer .upload {position:static; width:100% !important}
+  #modes .samples {grid-template-columns:repeat(2,1fr)}
+  #modes .preview-tabs .tab-wrapper {margin-bottom:8px}
+  .caption,.meta,.section-heading span,.footnote {font-size:12px}
+  .numbers {margin:16px 0}
+  .viewer .caption::after {display:block; float:none !important; width:max-content}
+  .value {font-size:42px}
+  .records td,.records th {white-space:nowrap;padding:8px}
+}

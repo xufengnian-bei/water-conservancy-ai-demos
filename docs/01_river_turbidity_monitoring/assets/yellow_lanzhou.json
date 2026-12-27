@@ -1,0 +1,59 @@
+{
+  "source": "yellow_lanzhou.jpg",
+  "water_ratio": 0.53201,
+  "sample_ratio": 0.53201,
+  "glare_ratio": 0.0,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 55.97,
+  "semantic_score": 69.6578,
+  "optical_score": 51.4043,
+  "features": {
+    "L*": 47.2895,
+    "a*": 3.3817,
+    "b*": 8.8782,
+    "red_blue": 1.2942,
+    "red_green": 1.1339,
+    "ndsi": 0.1251,
+    "fui": 17
+  },
+  "grade": 3,
+  "level": "III",
+  "name": "轻度浑浊",
+  "ntu": "30–80 NTU",
+  "alert": "关注",
+  "index": 4,
+  "photo": {
+    "file": "yellow_lanzhou.jpg",
+    "title": "黄河兰州段",
+    "location": "中国 · 甘肃",
+    "scene": "灰褐色河道与城市岸线",
+    "group": "transition",
+    "work": "Yellow River (23602846979).jpg",
+    "author": "Laika ac from UK",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Yellow_River_(23602846979).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/Yellow_River_%2823602846979%29.jpg",
+    "commons_sha1": "6085153d74949bca4e6c1c48c122d7c29509bac3"
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}

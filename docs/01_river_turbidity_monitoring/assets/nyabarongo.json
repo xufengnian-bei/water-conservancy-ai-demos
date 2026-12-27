@@ -1,0 +1,59 @@
+{
+  "source": "nyabarongo.jpg",
+  "water_ratio": 0.66166,
+  "sample_ratio": 0.66163,
+  "glare_ratio": 6e-05,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 83.36,
+  "semantic_score": 89.724,
+  "optical_score": 81.2394,
+  "features": {
+    "L*": 64.0289,
+    "a*": 8.5614,
+    "b*": 31.5463,
+    "red_blue": 2.0678,
+    "red_green": 1.2725,
+    "ndsi": 0.3259,
+    "fui": 20
+  },
+  "grade": 5,
+  "level": "V",
+  "name": "重度浑浊/高含沙",
+  "ntu": "> 200 NTU",
+  "alert": "告警",
+  "index": 6,
+  "photo": {
+    "file": "nyabarongo.jpg",
+    "title": "尼亚巴龙戈河",
+    "location": "卢旺达",
+    "scene": "泥黄色河水与渡船",
+    "group": "turbid",
+    "work": "Canoing in Nyabarongo.jpg",
+    "author": "Gilbrt2020",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Canoing_in_Nyabarongo.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Canoing_in_Nyabarongo.jpg",
+    "commons_sha1": "5138f3be56ece60698770ac9d0a60519d2536b66"
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}

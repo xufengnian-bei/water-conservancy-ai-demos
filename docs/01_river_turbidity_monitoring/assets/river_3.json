@@ -1,0 +1,47 @@
+{
+  "source": "river_3.jpg",
+  "water_ratio": 0.69481,
+  "sample_ratio": 0.69471,
+  "glare_ratio": 0.00015,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 52.23,
+  "semantic_score": 44.6426,
+  "optical_score": 54.7581,
+  "features": {
+    "L*": 52.1702,
+    "a*": -8.3543,
+    "b*": 17.1974,
+    "red_blue": 1.3351,
+    "red_green": 0.9466,
+    "ndsi": 0.1326,
+    "fui": 10
+  },
+  "grade": 3,
+  "level": "III",
+  "name": "轻度浑浊",
+  "ntu": "30–80 NTU",
+  "alert": "关注",
+  "index": 3,
+  "target": "III",
+  "simulated": true,
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}

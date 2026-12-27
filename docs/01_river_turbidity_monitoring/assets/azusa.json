@@ -1,0 +1,59 @@
+{
+  "source": "azusa.jpg",
+  "water_ratio": 0.28163,
+  "sample_ratio": 0.2816,
+  "glare_ratio": 8e-05,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 43.78,
+  "semantic_score": 44.6958,
+  "optical_score": 43.4694,
+  "features": {
+    "L*": 53.8543,
+    "a*": -3.14,
+    "b*": 6.5275,
+    "red_blue": 1.1878,
+    "red_green": 0.9763,
+    "ndsi": 0.0604,
+    "fui": 7
+  },
+  "grade": 3,
+  "level": "III",
+  "name": "轻度浑浊",
+  "ntu": "30–80 NTU",
+  "alert": "关注",
+  "index": 2,
+  "photo": {
+    "file": "azusa.jpg",
+    "title": "梓川",
+    "location": "日本 · 上高地",
+    "scene": "山溪浅滩与林岸倒影",
+    "group": "clear",
+    "work": "Azusa River 02.jpg",
+    "author": "Σ64",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Azusa_River_02.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Azusa_River_02.jpg",
+    "commons_sha1": "d6bba81db9d0026858e92a92618c4453ba4ecd03"
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}

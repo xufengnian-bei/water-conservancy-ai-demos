@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>河道浑浊度分级监测 · 水利厅智能监测</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <script id="dataset" type="application/json">{{data}}</script>
+  <script defer src="optics.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="upload-icon" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 15V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    {{logo}}<h1>河道浑浊度分级监测</h1><span class="division">水利厅智能监测</span>
+    <span id="device" class="device">{{device}} 预计算</span>
+    <a class="home" href="../index.html"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg>算法总览</a>
+  </div>
+</header>
+<div class="nav">
+  <nav class="wrap" aria-label="演示模式">
+    <a href="#real"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="9" r="1.4"/></svg><span>真实河道<span class="long">实拍</span>验证</span></a>
+    <a href="#gradient"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 17v-4m5 4V9m5 8V6m5 11V3" stroke-width="2.5"/></svg>五级梯度<span class="long">对比</span></a>
+    <a href="#video"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg>视频抽帧<span class="long">监测</span></a>
+    <a href="#upload"><svg><use href="#upload-icon"/></svg>在线传图<span class="long">体验</span></a>
+  </nav>
+</div>
+<main class="wrap board">
+  <noscript>请启用 JavaScript 查看交互分析。也可直接打开 <a href="data.json">完整监测数据</a>。</noscript>
+  <section id="gallery" aria-label="图片验证">
+    <div class="section-title"><h2 id="group-name">实拍样本</h2><small id="group-note"></small></div>
+    <div id="samples" class="samples"></div>
+    <div class="columns">
+      <article class="panel viewer" id="still"></article>
+      <article class="panel analysis" id="result" aria-live="polite"></article>
+    </div>
+    <p class="hint" id="limitations"></p>
+  </section>
+  <section id="playback" hidden aria-label="视频抽帧监测">
+    <div class="columns equal">
+      <article class="panel">
+        <div class="section-title"><h2>河道演示视频</h2><small>受控模拟 · 10 秒 · 每秒采样 1 帧</small></div>
+        <video id="movie" controls playsinline preload="none" aria-label="十秒泥沙变化模拟"></video>
+      </article>
+      <article class="panel trend">
+        <div class="between"><h2>浑浊度变化趋势</h2><a class="action" id="video-download" download><svg><use href="#download"/></svg>视频报告 JSON</a></div>
+        <div class="metrics" id="peak"></div>
+        <a id="chart-link" target="_blank" rel="noopener" title="放大趋势图"><img id="chart" alt="逐秒浑浊度曲线，点击放大，数据详见逐秒记录"></a>
+      </article>
+    </div>
+    <div class="columns playback-grid">
+      <article class="panel">
+        <div class="between"><h2>逐秒监测记录</h2><button type="button" class="action" id="jump">查看峰值</button></div>
+        <p class="caption">点击记录可定位视频并切换分析画面</p>
+        <table><thead><tr><th>时间</th><th>综合分</th><th>等级</th><th>水体占比</th><th>状态</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </article>
+      <article class="panel viewer" id="frame"></article>
+    </div>
+  </section>
+  <section id="trial" hidden aria-label="在线传图体验">
+    <div class="section-title">
+      <h2>在线传图体验</h2><span class="local">浏览器端轻量光学估算（完整版需本地运行 SegFormer+CLIP）</span>
+    </div>
+    <div class="columns">
+      <article class="panel">
+        <input id="file" type="file" hidden accept="image/jpeg,image/png,image/webp">
+        <button type="button" class="drop" id="drop">
+          <svg><use href="#upload-icon"/></svg><strong>选择或拖入河道照片</strong>
+          <span>JPG、PNG 或 WebP · 图片仅在本机处理</span>
+        </button>
+        <div id="drawing" hidden>
+          <div class="between"><button type="button" class="action" id="replace">更换图片</button>
+            <div class="switch" id="canvas-mode">
+              <button type="button" data-view="original">原始画面</button>
+              <button type="button" data-view="heat">浑浊度热力图</button>
+            </div>
+          </div>
+          <canvas id="water" aria-label="水面取样框，可拖动重新选区"></canvas>
+          <div class="between"><span class="caption">在图上拖动框选水面，松开后自动重算。</span><button type="button" class="action" id="reset">重置选区</button></div>
+        </div>
+        <p id="error" role="alert"></p>
+      </article>
+      <article class="panel analysis" id="estimate" aria-live="polite">
+        <h2>水色光学试算</h2>
+        <ol class="steps">
+          <li>选择一张河道照片，默认采样画面中下方。</li>
+          <li>拖动框选纯水面，尽量避开岸线、天空、船只和倒影。</li>
+          <li>查看光学得分和水色指标，切换热力图比较局部差异。</li>
+        </ol>
+        <p class="hint">浏览器不会自动识别水体。采样区内的高光和过暗像素会被剔除，试算不包含 CLIP 语义评分。</p>
+      </article>
+    </div>
+  </section>
+  <details class="guide">
+    <summary>分级标准与指标说明</summary>
+    <div id="scale"></div>
+    <p>实拍、受控梯度与视频均由 {{device}} 预计算。先由 SegFormer 分割水体，再剔除强反光和过暗像素。综合分由水色光学分和 CLIP 语义分加权得到。热力图仅反映局部光学响应，从绿到红依次升高。</p>
+    <p>水体占比与有效采样占比以全图为分母，强反光比例以候选水体为分母。水体不足 5% 时采用中心区域兜底。L* 表示明度，a*、b* 分别表示红绿与黄蓝分量。R/B 和 R/G 为通道比，NDSI 为红蓝归一化差值，FUI 为 1–21 级近似水色指数。</p>
+  </details>
+</main>
+<footer class="wrap"><span>影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。</span><a href="data.json" download>下载全部预计算数据</a></footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "source": "yellow_hukou.jpg",
+  "water_ratio": 0.22145,
+  "sample_ratio": 0.21741,
+  "glare_ratio": 0.01824,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 64.95,
+  "semantic_score": 64.7207,
+  "optical_score": 65.0208,
+  "features": {
+    "L*": 73.4529,
+    "a*": 7.1353,
+    "b*": 21.238,
+    "red_blue": 1.6391,
+    "red_green": 1.1923,
+    "ndsi": 0.1971,
+    "fui": 19
+  },
+  "grade": 4,
+  "level": "IV",
+  "name": "中度浑浊",
+  "ntu": "80–200 NTU",
+  "alert": "预警",
+  "index": 5,
+  "photo": {
+    "file": "yellow_hukou.jpg",
+    "title": "黄河壶口",
+    "location": "中国 · 晋陕交界",
+    "scene": "黄褐色急流、泡沫与水雾",
+    "group": "turbid",
+    "work": "Hukou Waterfall.jpg",
+    "author": "Leruswing",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hukou_Waterfall.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Hukou_Waterfall.jpg",
+    "commons_sha1": "fc0f1b76742b27cb48e74f83c26e904f8b31dfdb"
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}

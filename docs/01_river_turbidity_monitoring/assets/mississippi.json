@@ -1,0 +1,59 @@
+{
+  "source": "mississippi.jpg",
+  "water_ratio": 0.48206,
+  "sample_ratio": 0.48206,
+  "glare_ratio": 0.0,
+  "fallback": false,
+  "note": "",
+  "disclaimer": "影像估算仅供演示，NTU 区间未经现场标定，实际处置请以仪器实测为准。",
+  "semantic_weight": 0.25,
+  "turbidity_score": 48.45,
+  "semantic_score": 84.7482,
+  "optical_score": 36.3488,
+  "features": {
+    "L*": 40.874,
+    "a*": 0.5414,
+    "b*": -0.2478,
+    "red_blue": 1.0237,
+    "red_green": 1.0179,
+    "ndsi": 0.0084,
+    "fui": 4
+  },
+  "grade": 3,
+  "level": "III",
+  "name": "轻度浑浊",
+  "ntu": "30–80 NTU",
+  "alert": "关注",
+  "index": 3,
+  "photo": {
+    "file": "mississippi.jpg",
+    "title": "密西西比河",
+    "location": "美国 · 新马德里",
+    "scene": "宽阔江面与天空反射",
+    "group": "transition",
+    "work": "The muddy waters of the Mississippi River at the New Madrid Water Route in New Madrid, Missouri (51bf1e7e-b99a-4452-9784-13e50c4e2be3).JPG",
+    "author": "National Trails Office (US National Park Service)",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS",
+    "url": "https://commons.wikimedia.org/wiki/File:The_muddy_waters_of_the_Mississippi_River_at_the_New_Madrid_Water_Route_in_New_Madrid,_Missouri_(51bf1e7e-b99a-4452-9784-13e50c4e2be3).JPG",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/db/The_muddy_waters_of_the_Mississippi_River_at_the_New_Madrid_Water_Route_in_New_Madrid%2C_Missouri_%2851bf1e7e-b99a-4452-9784-13e50c4e2be3%29.JPG",
+    "commons_sha1": "c352a219f2844ed9470daff90b16859d464116a4"
+  },
+  "runtime": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 5090",
+    "torch": "2.9.1+cu128",
+    "water_ids": [
+      21,
+      26,
+      60,
+      113,
+      128
+    ],
+    "min_water": 0.05,
+    "models": {
+      "nvidia/segformer-b0-finetuned-ade-512-512": "489d5cd81a0b59fab9b7ea758d3548ebe99677da",
+      "openai/clip-vit-base-patch32": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+    }
+  }
+}
