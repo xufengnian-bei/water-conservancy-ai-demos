@@ -18,9 +18,9 @@
 </svg>
 <header>
   <div class="wrap top">
-    {{logo}}<h1>河道浑浊度分级监测</h1><span class="division">水利厅智能监测</span>
-    <span id="device" class="device">{{device}} 预计算</span>
-    <a class="home" href="../index.html"><svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></svg>算法总览</a>
+    <a class="home" href="../index.html">{{logo}}算法能力库</a><span class="slash">/</span>
+    <h1><code>ALG-01</code> 河道浑浊度分级监测</h1>
+    <span id="device" class="device">SegFormer + CLIP · {{device}} 预计算</span>
   </div>
 </header>
 <div class="nav">
@@ -35,9 +35,8 @@
   <noscript>请启用 JavaScript 查看交互分析。也可直接打开 <a href="data.json">完整监测数据</a>。</noscript>
   <section id="gallery" aria-label="图片验证">
     <div class="section-title"><h2 id="group-name">实拍样本</h2><small id="group-note"></small></div>
-    <div id="samples" class="samples"></div>
     <div class="columns">
-      <article class="panel viewer" id="still"></article>
+      <div><article class="panel viewer" id="still"></article><div id="samples" class="samples"></div></div>
       <article class="panel analysis" id="result" aria-live="polite"></article>
     </div>
     <p class="hint" id="limitations"></p>
@@ -99,6 +98,7 @@
       </article>
     </div>
   </section>
+  <details class="guide"><summary>实拍来源与许可</summary><div id="credits"></div></details>
   <details class="guide">
     <summary>分级标准与指标说明</summary>
     <div id="scale"></div>

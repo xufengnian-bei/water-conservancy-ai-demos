@@ -1,6 +1,7 @@
 "use strict";
 
 const data = JSON.parse(document.getElementById("dataset").textContent);
+data.grades.forEach((g,i) => g.color = ["#15803D","#1D4ED8","#B45309","#C2410C","#B91C1C"][i]);
 const byId = id => document.getElementById(id);
 const fixed = (x, digits = 2) => x.toFixed(digits);
 const percent = x => fixed(100 * x) + "%";
@@ -54,8 +55,8 @@ function meter(r) {
 
 function contributions(r) {
   return [
-    ["水色光学", r.optical_score, 1 - r.semantic_weight, "#09968c"],
-    ["CLIP 语义", r.semantic_score, r.semantic_weight, "#4a89d4"]
+    ["水色光学", r.optical_score, 1 - r.semantic_weight, "#155eef"],
+    ["CLIP 语义", r.semantic_score, r.semantic_weight, "#617594"]
   ].map(([name, score, weight, color]) =>
     `<div class="component"><span>${name} <small>${Math.round(weight * 100)}%</small></span>
     <div><i style="background:${color};width:${score}%"></i></div><b>${fixed(score)}</b></div>`
@@ -83,7 +84,7 @@ function resultPanel(r) {
 function viewer(id, r, title, detail) {
   const panel = byId(id);
   panel.innerHTML = `
-    <div class="between viewer-head"><h2>${esc(title)}</h2>
+    <div class="between viewer-head"><h2>${esc(title)}</h2><small></small>
       <div class="switch" aria-label="画面类型">
         ${Object.entries(viewLabels).map(([view, label]) =>
           `<button type="button" data-view="${view}">${label}</button>`).join("")}
@@ -92,6 +93,7 @@ function viewer(id, r, title, detail) {
     <figure><img class="preview"><figcaption></figcaption></figure>
     ${detail}`;
   const preview = panel.querySelector("img");
+  preview.onload = () => panel.querySelector(".viewer-head small").textContent = preview.naturalWidth + " × " + preview.naturalHeight + " px";
   const buttons = panel.querySelectorAll("[data-view]");
   const caption = panel.querySelector("figcaption");
   function update(view) {
@@ -220,12 +222,14 @@ function navigate() {
   byId("playback").hidden = mode !== "video";
   byId("trial").hidden = mode !== "upload";
   byId("device").textContent = mode === "upload"
-    ? "浏览器本地计算" : data.runtime.hardware.replace("NVIDIA GeForce ", "") + " 预计算";
+    ? "浏览器本地计算" : "SegFormer + CLIP · " + data.runtime.hardware.replace("NVIDIA GeForce ", "") + " 预计算";
   if (mode !== "video") byId("movie").pause();
   if (!byId("gallery").hidden) gallery();
   if (mode === "video") playback();
 }
 
+byId("credits").innerHTML = data.real.map(({photo:p}) =>
+  `<p>${link(p.url,p.title)} · ${esc(p.author)} · ${link(p.license_url,p.license)}</p>`).join("");
 byId("scale").innerHTML = data.grades.map((g, i) =>
   `<div style="border-color:${g.color}"><b>${g.label} 级 · ${g.name}</b>
     <span>${i * 20} ≤ 分数 ${i === 4 ? "≤" : "&lt;"} ${g.number * 20}</span>

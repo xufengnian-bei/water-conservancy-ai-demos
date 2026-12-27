@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水利智能监测算法能力库</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="site.css">
+</head>
+<body class="portal">
+<header><div class="wrap top">
+  {{logo}}<h1>水利智能监测算法能力库</h1>
+  <span class="device">已上线 <b id="count"></b> 项算法</span>
+  <a class="repo" href="https://github.com/xufengnian-bei/water-conservancy-ai-demos" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>源码仓库</a>
+</div></header>
+<main class="wrap">
+  <div class="catalog-bar between"><h2>算法目录</h2>
+    <nav id="filter" aria-label="业务领域">
+      <button aria-pressed="true">全部算法</button><button>水环境监测</button><button>防汛与气象</button><button>河湖岸线</button>
+    </nav>
+  </div>
+  <div class="catalog">
+    <article data-domain="水环境监测">
+      <div class="cover">
+        <img src="01_river_turbidity_monitoring/assets/blue_pools.jpg" alt="新西兰马卡罗拉蓝池溪流">
+        <code>ALG-01</code><span class="state">已上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:Blue_Pool_Track_MRD_09.jpg">Mike Dickison · CC BY 4.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>水环境监测</span><h3>河道浑浊度分级监测</h3></div>
+        <p>分割河道水面，结合水色与泥沙特征评估浑浊度，定位视频中的高含沙时段。</p>
+        <div class="between"><div class="stats"><span><b>6</b> 组实拍</span><span><b>5</b> 级浊度</span></div>
+          <a class="primary" href="01_river_turbidity_monitoring/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <article data-domain="防汛与气象">
+      <div class="cover">
+        <img src="02_rainfall_intensity_recognition/cover.jpg" alt="户外降雨实拍">
+        <code>ALG-02</code><span class="state">已上线</span>
+        <a class="source" href="02_rainfall_intensity_recognition/index.html#sources">实拍来源与许可 ↗</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>防汛与气象</span><h3>周边降雨量级识别</h3></div>
+        <p>提取连续画面中的雨丝，估算雨强与累计雨量，自动记录起雨、峰值和停雨时间。</p>
+        <div class="between"><div class="stats"><span><b>5</b> 段实拍</span><span><b>4</b> 级雨势</span></div>
+          <a class="primary" href="02_rainfall_intensity_recognition/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <div class="planned" data-domain="河湖岸线">
+      <code>ALG-03</code><b>河道漂浮物智能识别</b><span class="long">河湖岸线</span><small>规划中</small>
+    </div>
+  </div>
+</main>
+<footer class="wrap">影像分析仅供巡查与防汛值守参考。浑浊度、降雨量等水文数据须以现场仪器实测为准。</footer>
+<script>
+const entries = document.querySelectorAll("[data-domain]");
+document.querySelector("#count").textContent = document.querySelectorAll(".catalog article").length;
+const buttons = document.querySelectorAll("#filter button");
+buttons.forEach((button, index) => button.onclick = () => {
+  buttons.forEach(item => item.setAttribute("aria-pressed", item === button));
+  entries.forEach(item => item.hidden = index > 0 && item.dataset.domain !== button.textContent);
+});
+</script>
+</body></html>

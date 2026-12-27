@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周边降雨量级识别 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="rain.css">
+<script id="dataset" type="application/json">{{data}}</script>
+<script defer src="rain.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="home" href="../index.html">{{logo}}算法能力库</a><span class="slash">/</span>
+  <h1><code>ALG-02</code> 周边降雨量级识别</h1>
+  <span class="device">CLIP ViT-B/32 · {{device}} 预计算</span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="工作区">
+  <a href="#monitor"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M5 12h4l2-4 3 6 2-3h3"/></svg>防汛值守</a>
+  <a href="#ledger"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>事件台账</a>
+  <a href="#sources"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM9 9l6 3-6 3z"/></svg>实拍验证</a>
+  <a href="#trial"><svg viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 15V3m-5 5 5-5 5 5"/></svg>在线试算</a>
+</nav></div>
+<main class="wrap board">
+<section id="monitor">
+  <div class="section-title"><h2>四级雨势回放</h2><small>多地实拍拼接 · 模拟站点时钟 · {{device}} 预计算</small></div>
+  <div class="columns">
+    <article class="panel">
+      <div class="between viewer-head">
+        <div class="switch" id="views"><button>原始视频</button><button>雨丝提取叠图</button><button>密度热力图</button></div>
+        <small id="size"></small>
+      </div>
+      <figure id="screen">
+        <video muted playsinline preload="auto" id="video" aria-label="四级雨势防汛演示"></video>
+        <img id="overlay" alt="当前采样窗的雨丝分析" hidden>
+        <figcaption hidden id="legend"></figcaption>
+      </figure>
+      <div class="controls">
+        <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg></button>
+        <input type="range" id="seek" aria-label="视频时间" min="0" step="0.01" value="0">
+        <time id="clock"></time>
+      </div>
+      <div id="nodes"></div>
+    </article>
+    <article class="panel analysis">
+      <div class="between"><h2>当前雨势</h2><time id="frameTime"></time></div>
+      <div class="between reading">
+        <div class="score"><span id="rate"></span><small> mm/h</small></div>
+        <div class="designation"><b id="level"></b><span id="alert" class="badge"></span></div>
+      </div>
+      <div class="spectrum" id="meter"></div>
+      <div class="ticks"><span>0</span><span>18</span><span>38</span><span>58</span><span>78</span><span>100 分</span></div>
+      <div class="metrics" id="values"></div>
+      <div class="between"><h2>本次降雨过程</h2><a href="#ledger">查看台账 ↓</a></div>
+      <div id="summary"></div>
+      <div class="exports"><a class="primary" id="json" href="report.json" download>导出 JSON ↓</a><a class="action" id="csv" href="report.csv" download>导出 CSV ↓</a></div>
+    </article>
+  </div>
+  <article class="panel curve">
+    <div class="between"><h2>雨势等级变化</h2><small>点击曲线定位视频</small></div>
+    <div class="plot"><div id="axis"></div><div><div id="chart"></div><div id="times"></div></div></div>
+  </article>
+</section>
+<section id="ledger">
+  <div class="section-title"><h2>防汛值守事件台账</h2><small>起止时刻按视频相对时间记录，雨量为视觉估算</small></div>
+  <div class="panel">
+    <div class="scroll"><table>
+      <thead><tr><th>事件编号</th><th>起雨</th><th>停雨</th><th>持续时长</th><th>峰值等级</th><th>最大雨强</th><th>累计雨量</th><th>最高预警</th></tr></thead>
+      <tbody id="events"></tbody>
+    </table></div>
+    <h3>值守日志</h3><div id="logs"></div>
+    <details><summary>逐窗监测记录</summary>
+      <div class="scroll"><table><thead><tr><th>视频时间</th><th>雨势</th><th>雨丝密度</th><th>语义分</th><th>综合分</th><th>雨强</th><th>累计雨量</th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+    </details>
+  </div>
+</section>
+<section id="sources">
+  <div class="section-title"><h2>真实片段分项验证</h2><small>逐片独立推理 · 显示各采样窗均值 · 点击缩略图播放</small></div>
+  <div class="panel">
+    <div class="scroll"><table><thead><tr><th>原片节选</th><th>实拍场景</th><th>雨丝密度</th><th>CLIP 语义分</th><th>综合分</th><th>估算等级</th><th>作者与协议</th></tr></thead><tbody id="clips"></tbody></table></div>
+    <p class="hint">实拍片段来自 Wikimedia Commons，已截取、静音、缩放并转码。点击场景名查看原文件。拼接片与分析叠图按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 提供。无同步雨量计读数，所列等级仅表示视觉判断。</p>
+  </div>
+</section>
+<section id="trial">
+  <div class="section-title"><h2>雨丝在线试算</h2><small>浏览器端单帧轻量估算 · 文件仅在本机处理</small></div>
+  <div class="panel columns">
+    <div>
+      <label class="action">选择图片或视频<input id="file" type="file" accept="image/*,video/*"></label>
+      <video id="localVideo" hidden controls playsinline muted></video>
+      <canvas hidden id="canvas"></canvas>
+    </div>
+    <div><h3>高频纹理与能见度</h3>
+      <p id="estimate" class="hint" role="status">上传图片，或拖动本地视频进度条选帧。黄色标记表示近垂直亮纹。</p>
+      <p class="hint">单帧估算无法排除栏杆、树枝等静态纹理。此处不运行多帧滤波和 CLIP，不推算实际雨强。</p>
+    </div>
+  </div>
+</section>
+<details class="guide"><summary>识别方法与分级依据</summary>
+<p>每个采样窗取中心帧及前后相邻帧，计算瞬态亮度残差、方向响应、时序能量与暗通道雾化指标。物理分按 CLIP 天气证据抑制晴天干扰后占 70%，语义分占 30%，经三窗平滑后分级。连续两窗有雨或无雨确认起停，按有效时间窗积分估算雨量。</p>
+<p>综合分以 18、38、58、78 分为界，达到边界即升档。无雨为 0 mm/h，小雨为 0.5–2.5 mm/h，中雨为 2.5–8 mm/h，大雨为 8–16 mm/h，暴雨为 16 mm/h 以上。预警标签为本演示的辅助提示。镜头移动、飞溅和低照度都可能引起误判。</p>
+</details>
+</main>
+<footer class="wrap">{{disclaimer}}</footer>
+</body></html>

@@ -1,0 +1,28 @@
+[project]
+name = "rainfall-intensity-recognition"
+version = "1.0.0"
+description = "视频降雨分级与防汛值守"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.9.1",
+    "torchvision==0.24.1",
+    "transformers>=4.57.3,<5",
+    "huggingface-hub>=0.36,<1",
+    "pillow>=11,<13",
+    "numpy>=2.1,<2.4",
+    "opencv-python-headless>=4.11,<5",
+    "matplotlib>=3.9,<4",
+    "gradio>=6.10,<7",
+    "imageio-ffmpeg>=0.6,<1",
+    "pytest>=8,<10",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

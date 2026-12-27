@@ -21,6 +21,7 @@ from src.pipeline import Analysis, export_json
 from src.visualizer import heat_overlay, mask_overlay, trend_chart
 
 TEMPLATES = ROOT / "scripts" / "static"
+SHARED = ROOT.parent / "site"
 DOCS = ROOT.parent / "docs"
 PAGE = DOCS / ROOT.name
 ASSETS = PAGE / "assets"
@@ -99,16 +100,16 @@ def compute() -> dict:
 
 def write_pages(data: dict):
     (DOCS / ".nojekyll").touch()
-    shutil.copyfile(TEMPLATES / "site.css", DOCS / "site.css")
+    shutil.copyfile(SHARED / "site.css", DOCS / "site.css")
     for script in ("demo.js", "optics.js"):
         shutil.copyfile(TEMPLATES / script, PAGE / script)
     export_json(data, PAGE / "data.json")
     # 同一份数据内嵌供 file:// 双击预览，避免对本地文件发起跨域 fetch。
     payload = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("<", r"\u003c")
-    logo = (TEMPLATES / "logo.svg").read_text(encoding="utf-8")
+    logo = (SHARED / "logo.svg").read_text(encoding="utf-8")
     (DOCS / "favicon.svg").write_text(logo, encoding="utf-8")
     for template, target in [("portal.html", DOCS), ("index.html", PAGE)]:
-        html = (TEMPLATES / template).read_text(encoding="utf-8")
+        html = ((SHARED if target == DOCS else TEMPLATES) / template).read_text(encoding="utf-8")
         html = html.replace("{{logo}}", logo).replace("{{project}}", ROOT.name)
         html = html.replace(
             "{{device}}", escape(data["runtime"]["hardware"].removeprefix("NVIDIA GeForce "))
@@ -118,6 +119,8 @@ def write_pages(data: dict):
 
 
 def check_local(folder: Path, url: str):
+    if url == "https://github.com/xufengnian-bei/water-conservancy-ai-demos":
+        return
     parts = urlsplit(url)
     if parts.scheme == "https" and parts.hostname in (
         "commons.wikimedia.org",
@@ -161,8 +164,10 @@ def verify_site():
     files = [file for file in DOCS.rglob("*") if file.is_file()]
     size = sum(file.stat().st_size for file in files)
     print(f"已检查 {len(files)} 个文件，静态站共 {size:,} 字节（{size / 1e6:.2f} MB）")
-    if size > 25_000_000:
-        raise ValueError("站点超过 25 MB，请检查静态资源")
+    if sum(f.stat().st_size for f in files if f.is_relative_to(PAGE)) > 25_000_000:
+        raise ValueError("浑浊度工作台超过 25 MB")
+    if size > 45_000_000:
+        raise ValueError("站点超过 45 MB，请检查静态资源")
 
 
 if __name__ == "__main__":
