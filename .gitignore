@@ -5,4 +5,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 *.log
-review/
+/review/*
+!/review/alg08-1440.png
+!/review/portal-8alg-1440.png

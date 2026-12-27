@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-07 水面漂浮物识别 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="debris.css">
+<script defer src="data.js"></script><script defer src="debris.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="home" href="../index.html" title="返回门户首页"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true" class="mark">
+<rect x="1" y="1" width="34" height="34" rx="4" fill="#155EEF"/>
+<path d="M10 19V6h16v13M15 6v5m6-5v8M5 22q3-3 7 0t7 0t7 0t5 0M5 27q3-3 7 0t7 0t7 0t5 0" stroke="white" stroke-width="2"/>
+</svg>算法能力库</a><span class="slash">/</span>
+<h1><code>ALG-07</code> 水面漂浮物识别</h1>
+<span class="device">SegFormer-B0 + CLIP ViT-B/32　·　<b id="gpu"></b> 实测预计算</span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="工作台导航">
+<a href="#monitor" aria-current="page">水面监测</a><a href="#distribution">分布统计</a><a href="#patrol">巡河工单</a><a href="#upload">上传预览</a>
+</nav></div>
+<main class="wrap board">
+<section id="monitor" class="columns">
+<div class="panel viewer">
+<div class="between viewer-head"><div class="switch" id="views">
+<button data-mode="raw">原始画面</button><button data-mode="roi">水面 ROI 与检测框</button><button data-mode="heat">覆盖密度热力图</button>
+</div><small id="resolution"></small></div>
+<figure><img id="picture" class="preview" alt=""><figcaption id="legend"></figcaption></figure>
+<div class="between credit"><span id="location"></span><a id="credit" target="_blank" rel="noopener"></a></div>
+<div class="samples" id="samples" style="--count:6" aria-label="实拍样本"></div>
+</div>
+<aside class="panel analysis" aria-live="polite">
+<div class="between"><h2>漂浮物识别结果</h2><span class="badge" id="badge"></span></div>
+<div class="reading between"><div><small>水面覆盖率</small><div class="score" id="coverage"></div></div>
+<div class="designation"><b id="category"></b><small id="count"></small></div></div>
+<div class="track"><i id="level"></i></div><div class="ticks" id="ticks"></div>
+<div class="metrics" id="metrics"></div>
+<div class="between"><h2>目标明细</h2><small id="classes"></small></div>
+<div class="targets"><table><thead><tr><th>框号</th><th>类别</th><th>宽 × 高 (px)</th><th>置信度</th></tr></thead><tbody id="boxes"></tbody></table></div>
+<div class="recall"><div class="between"><b>小目标检出率</b><strong id="recall"></strong></div><small id="benchmark"></small></div>
+<div class="between issue"><span id="segment"></span><button class="primary" id="issue">生成巡河工单 <span>↓</span></button></div>
+</aside>
+</section>
+<section class="panel block" id="distribution">
+<div class="between title"><h2>漂浮物分布统计</h2><div class="switch" id="groups"><button data-key="basin">按流域统计</button><button data-key="district">按行政区划统计</button></div></div>
+<div id="summary" class="caption"></div>
+<div class="distribution"><div id="bars"></div><div class="scroll"><table>
+<thead><tr><th id="dimension"></th><th>目标数</th><th>类别构成 (%)<br><small>水葫芦 / 水生植物 / 塑料</small></th><th>告警</th><th>小目标检出率</th><th>清理完成率</th></tr></thead>
+<tbody id="stats"></tbody></table></div></div>
+</section>
+<section class="panel block" id="patrol">
+<div class="between title"><h2>告警抓拍与巡河工单</h2><div class="exports"><button class="action" id="json">导出 JSON</button><button class="action" id="csv">导出 CSV</button></div></div>
+<p class="caption" id="dispatch"></p><div class="scroll"><table><thead><tr><th>抓拍回看</th><th>责任段</th><th>行政区划</th><th>流域</th><th>类别</th><th>覆盖率</th><th>工单状态</th><th>清理登记</th></tr></thead><tbody id="orders"></tbody></table></div>
+</section>
+<section id="upload" class="panel block">
+<div class="between title"><h2>本地传图预览</h2><button class="action" id="choose">选择河道照片</button><input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden></div>
+<p class="caption">浏览器 Canvas 仅按颜色和局部反差标出疑似区域。图像留在本机，预览不参与模型统计或派单。完整推理请使用 Gradio。</p>
+<div id="trial" hidden><div class="between title"><small id="message" role="status"></small><label><input id="show" type="checkbox" checked> 标示疑似区域</label></div><canvas id="canvas"></canvas></div>
+</section>
+<details class="guide"><summary>算法原理、验收口径与影像许可</summary>
+<p id="method"></p>
+<p>先用 SegFormer 提取水面并补齐近岸遮挡，再以绿色指数、亮度和局部色差提取候选，最后由 CLIP 分类并排除倒影。置信度是候选类别间的相对分数。仅保留宽高均 ≥ 48 px 的区域，连片目标可合并为一框。覆盖率按目标掩膜并集占有效水域像素计算。热力图展示 65 × 65 px 邻域内的覆盖密度。</p>
+<p id="criteria"></p>
+<p>影像来自 Wikimedia Commons。图像经等比缩放、压缩及检测标绘，各版本沿用原作许可。浙江责任段与流域均为统计演示映射，与真实拍摄地分列。</p>
+<div class="scroll"><table><thead><tr><th>实拍样本</th><th>拍摄地</th><th>作者</th><th>许可协议</th></tr></thead><tbody id="sources"></tbody></table></div>
+</details>
+</main>
+<footer class="wrap"><span>影像识别结果供巡河复核，覆盖率不代表实测水域面积。</span><a href="../index.html">返回算法能力库</a></footer>
+</body></html>

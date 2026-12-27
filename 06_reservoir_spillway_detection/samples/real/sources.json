@@ -1,0 +1,122 @@
+[
+  {
+    "file": "schombach.mp4",
+    "title": "舍姆巴赫 · 库区静水",
+    "author": "Michael Wolf",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Talsperre_Sch%C3%B6mbach.ogv",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Talsperre_Sch%C3%B6mbach.ogv",
+    "sha256": "a74c0982e0715909ce06960debd001e9f06aaccd31ef2baca1907ab9b94f6f61",
+    "station": "SCH",
+    "expected": 0,
+    "start": 5,
+    "seconds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "file": "kurobe.jpg",
+    "title": "黑部 · 坝顶静水",
+    "author": "Raita Futo",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Kurobe_dam_(51832000884).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/68/Kurobe_dam_%2851832000884%29.jpg",
+    "sha256": "7a91a3fe4995bd1ca9012c93cb85988f3c9ed01938b8b9c89a29525e59b5a8e1",
+    "station": "KRB",
+    "expected": 0,
+    "start": 0,
+    "seconds": [
+      0
+    ]
+  },
+  {
+    "file": "oroville.jpg",
+    "title": "奥罗维尔 · 库区全景",
+    "author": "State of California",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-CAGov",
+    "url": "https://commons.wikimedia.org/wiki/File:Oroville_dam_aerial.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Oroville_dam_aerial.jpg",
+    "sha256": "33d334e39b24bee741572706c97d446f6fad88c2d3e9bac1991a70733dd96d10",
+    "station": "ORV",
+    "expected": 0,
+    "start": 0,
+    "seconds": [
+      0
+    ]
+  },
+  {
+    "file": "jets.mp4",
+    "title": "黑部 · 双孔放水",
+    "author": "Ippukucho",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:KurobeDamRelease.ogv",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3e/KurobeDamRelease.ogv",
+    "sha256": "acefa6a6b2a2730639505c7974be6b5e9f8ce3897d8c430b555f7ec973da5399",
+    "station": "KRB",
+    "expected": 1,
+    "start": 0,
+    "seconds": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "file": "release.jpg",
+    "title": "黑部 · 水柱近景",
+    "author": "Ka23 13",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Kurobe_Dam_20141012_130913.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Kurobe_Dam_20141012_130913.jpg",
+    "sha256": "9921ea95bf0cb56bc79c58d24ccaaaa6bf28a07da6a9b95364721e67216dc652",
+    "station": "KRB",
+    "expected": 1,
+    "start": 0,
+    "seconds": [
+      0
+    ]
+  },
+  {
+    "file": "spillway.jpg",
+    "title": "奥罗维尔 · 主溢洪道",
+    "author": "William Croyle, California Department of Water Resources",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-CAGov",
+    "url": "https://commons.wikimedia.org/wiki/File:Oroville_dam_spillway_2017-02-11.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Oroville_dam_spillway_2017-02-11.jpg",
+    "sha256": "d70740e0cf74a5eb4c655812575c036c890da81fef7c80207e2f930fa3ef0b2f",
+    "station": "ORV",
+    "expected": 2,
+    "start": 0,
+    "seconds": [
+      0
+    ]
+  },
+  {
+    "file": "flood.mp4",
+    "title": "奥罗维尔 · 宽幅急流",
+    "author": "California Department of Water Resources",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-CAGov",
+    "url": "https://commons.wikimedia.org/wiki/File:Lake_Oroville_Spillways_February_12,_2017.webm",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/1/12/Lake_Oroville_Spillways_February_12%2C_2017.webm",
+    "sha256": "74c1c4f6296117b4ab77f6c13a2c7b9c7ddb816d530b3d612c2b12a79ef42393",
+    "station": "ORV",
+    "expected": 2,
+    "start": 26,
+    "seconds": [
+      0,
+      2,
+      4
+    ]
+  }
+]

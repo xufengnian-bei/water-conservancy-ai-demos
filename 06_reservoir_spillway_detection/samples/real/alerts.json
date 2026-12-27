@@ -1,0 +1,418 @@
+[
+  {
+    "id": "KRB-02",
+    "station": "KRB",
+    "name": "黑部水库",
+    "camera": "CAM-01",
+    "timestamp": "08:30:00",
+    "telemetry": "演示档案",
+    "level_m": 1439.8,
+    "delta_m": -0.2,
+    "storage": 17640.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 1,
+    "state": "橙色泄洪告警",
+    "clip": [
+      0.004115138202905655,
+      0.8387303948402405,
+      0.15715451538562775
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          500,
+          118,
+          448,
+          568
+        ]
+      ],
+      "box_ratio": 0.2761111111111111,
+      "foam_ratio": 0.12093098958333333,
+      "water_ratio": 0.3427376302083333
+    },
+    "boxes": [
+      [
+        500,
+        118,
+        448,
+        568
+      ]
+    ],
+    "box_ratio": 0.2761111111111111,
+    "foam_ratio": 0.12093098958333333,
+    "ms": 74.981,
+    "capture": "captures/KRB-02.jpg",
+    "file": "jets.mp4",
+    "second": 0.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "id": "KRB-03",
+    "station": "KRB",
+    "name": "黑部水库",
+    "camera": "CAM-01",
+    "timestamp": "09:00:00",
+    "telemetry": "演示档案",
+    "level_m": 1441.2,
+    "delta_m": 1.2,
+    "storage": 18036.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 1,
+    "state": "橙色泄洪告警",
+    "clip": [
+      0.002541968831792474,
+      0.9042598605155945,
+      0.09319819509983063
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          496,
+          105,
+          446,
+          583
+        ]
+      ],
+      "box_ratio": 0.28213758680555556,
+      "foam_ratio": 0.11671766493055556,
+      "water_ratio": 0.41423611111111114
+    },
+    "boxes": [
+      [
+        496,
+        105,
+        446,
+        583
+      ]
+    ],
+    "box_ratio": 0.28213758680555556,
+    "foam_ratio": 0.11671766493055556,
+    "ms": 75.356,
+    "capture": "captures/KRB-03.jpg",
+    "file": "jets.mp4",
+    "second": 2.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "id": "KRB-04",
+    "station": "KRB",
+    "name": "黑部水库",
+    "camera": "CAM-01",
+    "timestamp": "09:30:00",
+    "telemetry": "演示档案",
+    "level_m": 1440.7,
+    "delta_m": 0.7,
+    "storage": 17896.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 1,
+    "state": "橙色泄洪告警",
+    "clip": [
+      0.005591290537267923,
+      0.9381857514381409,
+      0.05622295290231705
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          507,
+          175,
+          465,
+          545
+        ]
+      ],
+      "box_ratio": 0.2749837239583333,
+      "foam_ratio": 0.13257921006944445,
+      "water_ratio": 0.4167751736111111
+    },
+    "boxes": [
+      [
+        507,
+        175,
+        465,
+        545
+      ]
+    ],
+    "box_ratio": 0.2749837239583333,
+    "foam_ratio": 0.13257921006944445,
+    "ms": 76.312,
+    "capture": "captures/KRB-04.jpg",
+    "file": "jets.mp4",
+    "second": 4.0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "id": "KRB-05",
+    "station": "KRB",
+    "name": "黑部水库",
+    "camera": "CAM-01",
+    "timestamp": "10:00:00",
+    "telemetry": "演示档案",
+    "level_m": 1439.5,
+    "delta_m": -0.5,
+    "storage": 17550.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 1,
+    "state": "橙色泄洪告警",
+    "clip": [
+      0.0018652895232662559,
+      0.8967660665512085,
+      0.10136868804693222
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          158,
+          179,
+          617,
+          541
+        ],
+        [
+          767,
+          71,
+          513,
+          576
+        ]
+      ],
+      "box_ratio": 0.6787554253472222,
+      "foam_ratio": 0.28708116319444443,
+      "water_ratio": 0.6941341145833333
+    },
+    "boxes": [
+      [
+        158,
+        179,
+        617,
+        541
+      ],
+      [
+        767,
+        71,
+        513,
+        576
+      ]
+    ],
+    "box_ratio": 0.6787554253472222,
+    "foam_ratio": 0.28708116319444443,
+    "ms": 87.243,
+    "capture": "captures/KRB-05.jpg",
+    "file": "release.jpg",
+    "second": 0,
+    "expected": 1,
+    "passed": true
+  },
+  {
+    "id": "ORV-02",
+    "station": "ORV",
+    "name": "奥罗维尔水库",
+    "camera": "CAM-02",
+    "timestamp": "08:30:00",
+    "telemetry": "演示档案",
+    "level_m": 270.6,
+    "delta_m": 0.6,
+    "storage": 389200.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 2,
+    "state": "红色溢洪高风险告警",
+    "clip": [
+      0.0005190319498069584,
+      0.0767974704504013,
+      0.9226834774017334
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          0,
+          440,
+          511,
+          280
+        ],
+        [
+          553,
+          103,
+          259,
+          470
+        ]
+      ],
+      "box_ratio": 0.28733723958333335,
+      "foam_ratio": 0.07328884548611111,
+      "water_ratio": 0.17767686631944443
+    },
+    "boxes": [
+      [
+        0,
+        440,
+        511,
+        280
+      ],
+      [
+        553,
+        103,
+        259,
+        470
+      ]
+    ],
+    "box_ratio": 0.28733723958333335,
+    "foam_ratio": 0.07328884548611111,
+    "ms": 71.619,
+    "capture": "captures/ORV-02.jpg",
+    "file": "spillway.jpg",
+    "second": 0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "id": "ORV-03",
+    "station": "ORV",
+    "name": "奥罗维尔水库",
+    "camera": "CAM-02",
+    "timestamp": "09:00:00",
+    "telemetry": "演示档案",
+    "level_m": 273.3,
+    "delta_m": 3.3,
+    "storage": 408100.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 2,
+    "state": "红色溢洪高风险告警",
+    "clip": [
+      0.001098510343581438,
+      0.030724523589015007,
+      0.9681769013404846
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          1074,
+          536,
+          206,
+          184
+        ]
+      ],
+      "box_ratio": 0.04112847222222222,
+      "foam_ratio": 0.013151041666666667,
+      "water_ratio": 0.1516427951388889
+    },
+    "boxes": [
+      [
+        1074,
+        536,
+        206,
+        184
+      ]
+    ],
+    "box_ratio": 0.04112847222222222,
+    "foam_ratio": 0.013151041666666667,
+    "ms": 63.341,
+    "capture": "captures/ORV-03.jpg",
+    "file": "flood.mp4",
+    "second": 0.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "id": "ORV-04",
+    "station": "ORV",
+    "name": "奥罗维尔水库",
+    "camera": "CAM-02",
+    "timestamp": "09:30:00",
+    "telemetry": "演示档案",
+    "level_m": 275.8,
+    "delta_m": 5.8,
+    "storage": 423200.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 2,
+    "state": "红色溢洪高风险告警",
+    "clip": [
+      0.00023993787181098014,
+      0.20661137998104095,
+      0.7931486368179321
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          77,
+          71,
+          1203,
+          649
+        ]
+      ],
+      "box_ratio": 0.8471647135416667,
+      "foam_ratio": 0.290380859375,
+      "water_ratio": 0.41557074652777776
+    },
+    "boxes": [
+      [
+        77,
+        71,
+        1203,
+        649
+      ]
+    ],
+    "box_ratio": 0.8471647135416667,
+    "foam_ratio": 0.290380859375,
+    "ms": 88.511,
+    "capture": "captures/ORV-04.jpg",
+    "file": "flood.mp4",
+    "second": 2.0,
+    "expected": 2,
+    "passed": true
+  },
+  {
+    "id": "ORV-05",
+    "station": "ORV",
+    "name": "奥罗维尔水库",
+    "camera": "CAM-02",
+    "timestamp": "10:00:00",
+    "telemetry": "演示档案",
+    "level_m": 274.9,
+    "delta_m": 4.9,
+    "storage": 419300.0,
+    "width": 1280,
+    "height": 720,
+    "grade": 2,
+    "state": "红色溢洪高风险告警",
+    "clip": [
+      0.00013455937732942402,
+      0.1335865557193756,
+      0.866278886795044
+    ],
+    "candidates": {
+      "boxes": [
+        [
+          0,
+          37,
+          1280,
+          683
+        ]
+      ],
+      "box_ratio": 0.9486111111111111,
+      "foam_ratio": 0.3418793402777778,
+      "water_ratio": 0.4099522569444444
+    },
+    "boxes": [
+      [
+        0,
+        37,
+        1280,
+        683
+      ]
+    ],
+    "box_ratio": 0.9486111111111111,
+    "foam_ratio": 0.3418793402777778,
+    "ms": 91.403,
+    "capture": "captures/ORV-05.jpg",
+    "file": "flood.mp4",
+    "second": 4.0,
+    "expected": 2,
+    "passed": true
+  }
+]

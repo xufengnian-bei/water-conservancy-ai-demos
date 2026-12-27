@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-04 画面遮挡与异常诊断 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="diagnostics.css">
+<script defer src="data.js"></script>
+<script defer src="diagnostics.js"></script>
+<script defer src="upload.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+  <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4m8-4v4M8 11h8m-8 5h8"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <a href="../index.html" class="home" title="返回门户首页"><img src="../favicon.svg" class="mark" alt="" width="32">算法能力库</a><span class="slash">/</span>
+  <h1><code>ALG-04</code> 画面遮挡与异常诊断</h1>
+  <span class="device" id="device"></span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="视频巡检">
+  <a href="#monitor"><svg><use href="#camera"/></svg>点位诊断<span class="long">与工单闭环</span></a>
+  <a href="#ledger"><svg><use href="#list"/></svg>多点位巡检台账</a>
+  <a href="#upload"><svg><use href="#up"/></svg>在线传图诊断</a>
+  <small class="long" id="time"></small>
+</nav></div>
+<main class="wrap board">
+  <section id="monitor" class="columns">
+    <div class="panel viewer">
+      <div class="between viewer-head">
+        <div class="switch" id="views"><button aria-pressed="true">原始画面</button><button aria-pressed="false">异常定位叠图</button></div>
+        <small id="resolution"></small>
+      </div>
+      <figure>
+        <img class="preview" id="photo" alt="">
+        <video id="video" hidden controls muted playsinline preload="none" src="media/freeze.mp4" poster="media/freeze.webp"></video>
+        <figcaption id="legend" hidden></figcaption>
+      </figure>
+      <div class="between location">
+        <b><svg><use href="#pin"/></svg><span id="point"></span></b><small id="origin"></small>
+      </div>
+      <div class="samples" style="--count:6" id="samples"></div>
+    </div>
+    <aside>
+      <div class="panel diagnostic" aria-live="polite">
+        <div class="between"><h2>画面质量诊断</h2><span class="badge" id="alert"></span></div>
+        <div class="between reading">
+          <div><div id="fault"></div><small id="reason"></small></div>
+          <div class="designation"><small id="unit"></small><div class="score" id="value"></div></div>
+        </div>
+        <div class="meter"><i id="bar"></i></div>
+        <div class="ticks" id="ticks"></div>
+        <div class="readings" id="metrics"></div>
+        <div class="between caption" id="evidence"></div>
+      </div>
+      <div class="panel dispatch">
+        <div class="between"><h2>运维工单</h2><code id="orderId"></code></div>
+        <div id="orderInfo">
+          <div class="between caption"><span id="trigger"></span><span id="sla"></span></div>
+          <p id="advice"></p>
+          <ol id="workflow"></ol>
+          <div class="between controls">
+            <button class="primary" id="advance"></button>
+            <button class="action" data-format="json"><svg><use href="#down"/></svg>JSON</button>
+            <button class="action" data-format="csv"><svg><use href="#down"/></svg>CSV</button>
+          </div>
+        </div>
+        <p id="noOrder" class="hint" hidden>本次巡检未触发告警，无需派单。</p>
+      </div>
+    </aside>
+  </section>
+  <section class="panel" id="timeline" hidden>
+    <div class="between"><h2>连续静止时长</h2><small id="duration"></small></div>
+    <svg id="trace" viewBox="0 0 600 78" preserveAspectRatio="none" role="img" aria-label="逐帧累计静止时长，虚线表示冻结阈值"></svg>
+    <div class="ticks" id="axis"></div>
+  </section>
+  <section class="panel" id="ledger">
+    <div class="between ledger-head">
+      <h2>多点位巡检台账</h2><small id="summary"></small>
+      <div class="controls">
+        <button class="action" data-format="json"><svg><use href="#down"/></svg>工单 JSON</button>
+        <button class="action" data-format="csv"><svg><use href="#down"/></svg>工单 CSV</button>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>点位编号</th><th>模拟点位</th><th>诊断结果</th><th>告警级别</th><th>遮挡占比</th><th>冻结时长</th><th>处置时限</th><th>工单状态</th><th>操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section id="upload" hidden>
+    <div class="columns">
+      <div class="panel">
+        <div class="between viewer-head"><h2>本地图片诊断</h2>
+          <button class="action" id="replace" hidden>重新选择</button></div>
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+        <button class="drop" id="drop"><svg><use href="#up"/></svg><strong>选择或拖入监测图片</strong><span>支持 JPEG、PNG、WebP</span></button>
+        <canvas id="canvas" hidden></canvas>
+        <div id="error" role="alert"></div>
+        <button class="action" id="toggle" hidden>显示原图</button>
+      </div>
+      <div class="panel"><div class="between"><h2>图像质量初筛</h2><span class="local">浏览器 Canvas 轻量估算</span></div>
+        <div id="localResult" aria-live="polite"></div>
+        <p class="hint">图像仅在当前浏览器处理。按灰度、通道差异和拉普拉斯方差初筛黑屏、偏色、模糊。橙色网格标注局部低纹理暗区和高频异常区，可能包含阴影、植被或水面反光。</p>
+        <p class="hint">单张图片无法判定冻结。此页不调用 CLIP，不生成运维工单。</p>
+      </div>
+    </div>
+  </section>
+  <details class="guide">
+    <summary>诊断依据、样本来源与许可</summary>
+    <p>静态结果来自本地 CLIP ViT-B/32 与信号质量联合推理。CLIP 数值为五类语义中最高的相对得分，不能表示故障概率。遮挡占比按纹理候选掩膜像素统计，橙色为局部候选区，红框为整帧故障。单帧缺少的时域指标显示为“—”。</p>
+    <p>视频以首帧提取语义，逐帧计算平均绝对差（MAE）和结构相似度（SSIM）。连续至少 2 s 的低差异、低噪声画面触发冻结。视频可播放核对。模拟点位与照片拍摄地无关，派单仅在当前页面演示，刷新恢复初始状态。</p>
+    <p>Wikimedia Commons 实拍原图经居中裁切、缩放、压缩及叠图标注，各衍生图沿用原许可。河道图另生成三种信号故障，分别将全部通道归零、绿色增益调至 4%、重复同一帧 6 s。</p>
+    <ul id="sources"></ul>
+  </details>
+</main>
+<footer class="wrap"><span>水利视频巡检辅助诊断 · 告警处置以现场复核为准</span><code>ALG-04</code></footer>
+</body>
+</html>

@@ -237,3 +237,7 @@ canvas {margin:14px auto;touch-action:none;cursor:crosshair;max-height:62vh}
   .portal .device {display:block;position:absolute;right:14px;top:77px;color:var(--text-secondary)}
   .portal .device b {color:var(--text-primary)}
 }
+@media(max-width:760px) {
+  #filter {display:grid;grid-template-columns:1fr 1.4fr;gap:4px}
+  #filter button {border-color:var(--border-hairline);font-size:13px}
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-06 水库泄洪与溢洪识别 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="spillway.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../index.html" class="home" title="返回门户首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true" class="mark">
+  <rect x="1" y="1" width="34" height="34" rx="4" fill="#155EEF"/>
+  <path d="M10 19V6h16v13M15 6v5m6-5v8" stroke="white" stroke-width="2"/>
+  <path d="M5 22q3-3 7 0t7 0t7 0t5 0M5 27q3-3 7 0t7 0t7 0t5 0" stroke="white" stroke-width="2"/>
+</svg>
+算法能力库</a><span class="slash">/</span>
+  <h1><code>ALG-06</code> 水库泄洪与溢洪识别</h1>
+  <span class="device">SegFormer-B0 + CLIP · <b id="gpu"></b> 预计算</span>
+</div></header>
+<main class="wrap board">
+  <div class="stationbar between">
+    <div class="station">
+      <label for="station"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>监测站点</label>
+      <select id="station" aria-label="切换水库"></select>
+      <span id="meta"></span>
+    </div>
+    <button class="primary" id="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>上传图片试算</button>
+  </div>
+  <div class="columns">
+    <section class="panel" id="viewer">
+      <div class="between viewer-head">
+        <div class="switch" id="views">
+          <button id="raw">原始画面</button><button id="det">检测框与掩膜</button>
+        </div><small id="resolution"></small>
+      </div>
+      <figure><img class="preview" id="scene" alt=""><figcaption id="caption"></figcaption></figure>
+      <div class="between samples-head"><h2>时序监测集</h2><small>演示时钟 · 间隔 30 min</small></div>
+      <div id="frames" class="samples" style="--count:5"></div>
+    </section>
+    <div class="side">
+      <section class="panel verdict" aria-live="polite">
+        <div class="between"><h2>画面识别<small class="narrow"> · GPU 预计算</small></h2><span id="state" class="badge"></span></div>
+        <div class="between reading">
+          <div><small>白沫面积占比</small><div class="score" id="foam"></div></div>
+          <div class="designation"><small>单帧耗时</small><b id="cost"></b></div>
+        </div>
+        <div class="spectrum" id="scaleBar"><b></b></div>
+        <div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        <div class="readouts">
+          <div>有效目标<strong id="count"></strong></div><div>最大目标框<strong id="size"></strong></div><div>框选占比<strong id="coverage"></strong></div>
+        </div>
+      </section>
+      <section class="panel archive">
+        <div class="between"><h2>一站一档</h2><small>工程参数与水情为演示值</small></div>
+        <div class="between reading">
+          <div><small>当前水位</small><div class="score" id="level"></div></div>
+          <div class="designation"><small>相对汛限</small><b id="delta"></b></div>
+        </div>
+        <div id="storage"><div class="between"><small>当前库容 / 总库容</small><strong id="vol"></strong></div>
+        <div class="track"><i></i></div></div>
+        <div class="readouts">
+          <div>汛限水位<strong id="limit"></strong></div><div>设计洪水位<strong id="design"></strong></div><div>闸孔数量<strong id="gates"></strong></div>
+        </div>
+      </section>
+    </div>
+    <section class="panel trendbox">
+      <div class="between"><h2>库容水位与泄洪状态</h2><small>点击节点回看</small></div>
+      <div class="legend"><span>水位 / m</span><span>库容 / 万 m³</span><span>汛限水位</span></div>
+      <canvas id="trend" aria-label="演示时序的水位和库容双轴折线图"></canvas>
+      <div id="points"></div>
+    </section>
+    <section class="panel events">
+      <div class="between"><h2>分级告警抓拍</h2><div class="exports"><button class="action" id="json">导出 JSON</button><button class="action" id="csv">CSV</button></div></div>
+      <div id="filters" class="switch"><button>全部</button><button>橙色泄洪</button><button>红色溢洪</button></div>
+      <div id="list"></div>
+    </section>
+  </div>
+  <details class="guide"><summary>识别方法、适用范围与公开影像许可</summary>
+    <p id="method"></p>
+    <p>水位、库容曲线、闸孔、机位与时钟为联动演示参数。不同时间和视角的公开素材按场景编排，不构成连续水文记录。强溢洪为画面风险提示，不能据此认定漫坝或推断流量。反光、积雪、水雾、泥沙和远景小目标可能引起误判或漏检。</p>
+    <p>Wikimedia Commons 原片经裁切、缩放、视频截帧与叠图标注，沿用对应许可。导出的框坐标为左上角 x、y、宽、高，单位 px。库容单位为万 m³，水位单位为 m。</p>
+    <div id="credits"></div>
+  </details>
+</main>
+<footer class="wrap"><span>影像识别仅供值守复核，调度以现场监测与工程规程为准。</span><a href="../index.html">返回算法能力库</a></footer>
+<dialog id="local">
+  <div class="between"><h2>白沫水柱区域试算</h2><button id="close" class="action">关闭</button></div>
+  <p class="caption">浏览器本地估算 · 仅提取亮色纹理区域，未运行 GPU 模型，不生成分级告警。图片不会上传。</p>
+  <input id="file" type="file" accept="image/*">
+  <canvas id="trial" hidden></canvas><p id="message" class="caption" role="status"></p>
+</dialog>
+<script src="data.js"></script><script src="spillway.js"></script>
+</body></html>

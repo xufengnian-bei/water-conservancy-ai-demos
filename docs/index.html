@@ -11,16 +11,15 @@
   <rect x="1" y="1" width="34" height="34" rx="4" fill="#155EEF"/>
   <path d="M10 19V6h16v13M15 6v5m6-5v8" stroke="white" stroke-width="2"/>
   <path d="M5 22q3-3 7 0t7 0t7 0t5 0M5 27q3-3 7 0t7 0t7 0t5 0" stroke="white" stroke-width="2"/>
-</svg>
-<h1>水利智能监测算法能力库</h1>
-  <span class="device">已上线 <b id="count">3</b> 项算法</span>
+</svg><h1>水利智能监测算法能力库</h1>
+  <span class="device">已上线 <b id="count">8</b> 项算法</span>
   <a class="repo" href="https://github.com/xufengnian-bei/water-conservancy-ai-demos" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>源码仓库</a>
 </div></header>
 <main class="wrap">
   <div class="catalog-bar between"><h2>算法目录</h2>
     <nav id="filter" aria-label="业务领域">
-      <button aria-pressed="true">全部算法</button><button>水环境监测</button><button>防汛与气象</button><button>河湖岸线</button>
+      <button aria-pressed="true">全部算法</button><button>水环境监测</button><button>防汛与气象</button><button>工程运维与空地巡检</button>
     </nav>
   </div>
   <div class="catalog">
@@ -63,12 +62,74 @@
           <a class="primary" href="03_flood_prone_area_monitoring/index.html">进入交互工作台 <span>→</span></a></div>
       </div>
     </article>
-    <div class="planned" data-domain="河湖岸线">
-      <code>ALG-04</code><b>河道漂浮物智能识别</b><span class="long">河湖岸线</span><small>规划中</small>
-    </div>
+    <article data-domain="工程运维与空地巡检">
+      <div class="cover">
+        <img src="04_camera_occlusion_diagnostics/media/web.webp" alt="近景蛛网遮挡">
+        <code>ALG-04</code><span class="state">已验收上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:SpiderWebWithDew.jpg">Abhijitsmiles · CC BY 3.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>工程运维</span><h3>画面遮挡与异常诊断</h3></div>
+        <p>检查蛛网、枝叶遮挡与黑屏、偏色、冻结等异常，生成摄像机运维工单。</p>
+        <div class="between"><div class="stats"><span><b>6</b> 种工况</span><span><b>5</b> 张工单</span></div>
+          <a class="primary" href="04_camera_occlusion_diagnostics/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <article data-domain="防汛与气象">
+      <div class="cover">
+        <img src="05_water_gauge_level_verification/day.webp" alt="河道水尺与水面">
+        <code>ALG-05</code><span class="state">已验收上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:Pegelstandsmesser_in_der_Kollau_in_Hamburg.jpg">Karbohut · CC BY-SA 4.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>防汛与气象</span><h3>水尺水位 AI 识别与校核</h3></div>
+        <p>定位尺面水线，换算水位高程，对照球机和遥测终端读数标记超差时段。</p>
+        <div class="between"><div class="stats"><span><b>5</b> 组工况</span><span><b>29</b> 帧校核</span></div>
+          <a class="primary" href="05_water_gauge_level_verification/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <article data-domain="防汛与气象">
+      <div class="cover">
+        <img src="06_reservoir_spillway_detection/KRB-02.webp" alt="黑部水库双孔泄流">
+        <code>ALG-06</code><span class="state">已验收上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:KurobeDamRelease.ogv">Ippukucho · CC BY 3.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>防汛与气象</span><h3>水库泄洪与溢洪识别</h3></div>
+        <p>识别泄流白沫与溢洪范围，联动库水位和汛限值，留存分级告警抓拍。</p>
+        <div class="between"><div class="stats"><span><b>3</b> 座水库</span><span><b>364</b> 帧验证</span></div>
+          <a class="primary" href="06_reservoir_spillway_detection/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <article data-domain="水环境监测">
+      <div class="cover">
+        <img src="07_water_surface_floating_debris/island-raw.webp" alt="河面漂浮水葫芦">
+        <code>ALG-07</code><span class="state">已验收上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:Water_Hyacinth_floating_in_Brahmaputra_River_near_Paltan_Bazar%2C_Dibrugarh.jpg">AjayDas · CC BY-SA 4.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>水环境监测</span><h3>水面漂浮物识别</h3></div>
+        <p>圈定水域，识别水葫芦、塑料垃圾等漂浮目标，按覆盖密度安排巡河复核。</p>
+        <div class="between"><div class="stats"><span><b>6</b> 组实拍</span><span><b>14</b> 个目标</span></div>
+          <a class="primary" href="07_water_surface_floating_debris/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
+    <article data-domain="工程运维与空地巡检">
+      <div class="cover">
+        <img src="08_uav_air_ground_inspection/gardon.webp" alt="加尔东河堰坝施工航拍">
+        <code>ALG-08</code><span class="state">已验收上线</span>
+        <a class="source" href="https://commons.wikimedia.org/wiki/File:Construction_works_on_the_weir_in_river_Gardon%2C_Remoulins%2C_d%C3%A9partement_Gard_-_aerial_view-0593.jpg">© Raimond Spekking · CC BY-SA 4.0</a>
+      </div>
+      <div class="intro">
+        <div class="name"><span>空地巡检</span><h3>无人机空地协同识别</h3></div>
+        <p>从热像中发现船只热源，从航拍画面定位岸线施工机械，生成空地协同核查单。</p>
+        <div class="between"><div class="stats"><span><b>6</b> 组实拍</span><span><b>13</b> 个目标</span></div>
+          <a class="primary" href="08_uav_air_ground_inspection/index.html">进入交互工作台 <span>→</span></a></div>
+      </div>
+    </article>
   </div>
 </main>
-<footer class="wrap">影像分析仅供巡查与防汛值守参考。浑浊度、降雨量、水深等水文数据须以现场仪器实测为准。</footer>
+<footer class="wrap">影像分析仅供巡查与防汛值守参考。浑浊度、降雨量、水深等水文数据须以现场仪器实测为准。涉水作业线索须由现场人员核查。</footer>
 <script>
 const entries = document.querySelectorAll("[data-domain]");
 document.querySelector("#count").textContent = document.querySelectorAll(".catalog article").length;

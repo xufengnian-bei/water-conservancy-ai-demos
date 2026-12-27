@@ -1,0 +1,12 @@
+# ALG-07 · Wikimedia Commons 实拍来源
+
+原图经 EXIF 方向校正、等比缩小和 JPEG 重编码。工作台另叠加水域、目标框或密度图。各变体沿用对应原作许可。拍摄地按文件页记录，台账中的浙江责任段及流域仅作演示映射。
+
+| 文件 | 拍摄地与来源 | 作者 | 许可 | 输入分辨率 |
+| --- | --- | --- | --- | --- |
+| [ferry.jpg](https://upload.wikimedia.org/wikipedia/commons/b/bc/Passengers_under_umbrella_on_wooden_ferry_boat_Bhairab_River_Khulna.jpg) | [孟加拉国 · 库尔纳，拜拉布河](https://commons.wikimedia.org/wiki/File:Passengers_under_umbrella_on_wooden_ferry_boat_Bhairab_River_Khulna.jpg) | TanvirSdq | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 1536 × 1152 px |
+| [island.jpg](https://upload.wikimedia.org/wikipedia/commons/0/09/Water_Hyacinth_floating_in_Brahmaputra_River_near_Paltan_Bazar%2C_Dibrugarh.jpg) | [印度 · 迪布鲁格尔，布拉马普特拉河](https://commons.wikimedia.org/wiki/File:Water_Hyacinth_floating_in_Brahmaputra_River_near_Paltan_Bazar,_Dibrugarh.jpg) | AjayDas | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 1280 × 960 px |
+| [bottle.jpg](https://upload.wikimedia.org/wikipedia/commons/2/2d/Close-up_of_a_clear_plastic_bottle_floating_in_the_shallow_end_of_a_river_%2851145066735%29.jpg) | [河道浅滩 · 原作者未标地点](https://commons.wikimedia.org/wiki/File:Close-up_of_a_clear_plastic_bottle_floating_in_the_shallow_end_of_a_river_(51145066735).jpg) | Ivan Radic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 1280 × 959 px |
+| [lilies.jpg](https://upload.wikimedia.org/wikipedia/commons/e/ee/Ennis_-_Mill_Road_Bridge_-_Water_Lilies_in_South_Channel_of_River_Fergus_-_geograph.org.uk_-_3070255.jpg) | [爱尔兰 · 恩尼斯，弗格斯河](https://commons.wikimedia.org/wiki/File:Ennis_-_Mill_Road_Bridge_-_Water_Lilies_in_South_Channel_of_River_Fergus_-_geograph.org.uk_-_3070255.jpg) | Joseph Mischyshyn | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 1280 × 853 px |
+| [bend.jpg](https://upload.wikimedia.org/wikipedia/commons/2/20/Water_lilies_on_a_River_Rother_bend_-_geograph.org.uk_-_3560367.jpg) | [英国 · 罗瑟河弯道](https://commons.wikimedia.org/wiki/File:Water_lilies_on_a_River_Rother_bend_-_geograph.org.uk_-_3560367.jpg) | Christine Johnstone | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | 1024 × 768 px |
+| [clear.jpg](https://upload.wikimedia.org/wikipedia/commons/a/a4/Thames_sunset_from_Barnes_-_2023-01-21.jpg) | [英国 · 伦敦，泰晤士河](https://commons.wikimedia.org/wiki/File:Thames_sunset_from_Barnes_-_2023-01-21.jpg) | The wub | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 1280 × 853 px |

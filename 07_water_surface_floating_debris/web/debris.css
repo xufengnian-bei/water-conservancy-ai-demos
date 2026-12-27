@@ -1,0 +1,89 @@
+html {scroll-padding-top:15px}
+.columns {align-items:stretch}
+.viewer,.analysis {display:flex;flex-direction:column}
+.credit,.title,.issue {flex-wrap:wrap}
+.credit {margin-top:10px;gap:4px}
+.credit span {color:var(--text-primary)}
+.samples {margin-top:auto;padding-top:12px}
+.samples img {height:56px}
+.sample-label {display:block;text-align:center;padding:6px 2px;font-size:13px}
+#legend {pointer-events:none}
+#category {font-size:17px}
+#classes,#segment {font-size:13px}
+#segment {color:var(--text-secondary)}
+.track {margin:12px 0 6px;background:#e8edf3;height:7px;position:relative}
+.track i {display:block;height:100%;background:var(--accent-primary)}
+.track:after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),white calc(5% - 2px) 5%)}
+.metrics {margin:15px 0;padding:13px 0;grid-template-columns:1.2fr 1fr 1fr}
+.metrics strong {font-size:17px}
+.metrics div+div {padding-left:10%}
+.targets {margin:10px 0 14px;max-height:155px;overflow:auto}
+.targets th {position:sticky;top:0}
+.targets td,.targets th {padding:7px 3px}
+#boxes td:first-child {font-weight:600}
+.recall {margin-top:auto;padding:11px 13px;background:#f4f8ff;color:#1d4ed8;border-left:2px solid #155eef;font-size:13px}
+.recall strong {font:600 18px var(--mono)}
+.recall small {display:block;margin-top:4px}
+.issue {padding-top:14px}
+.primary:disabled {background:#e8edf3;color:#4b5b6e;cursor:default}
+.block {margin-top:16px}
+.scroll {overflow-x:auto;min-width:0}
+.distribution {display:grid;grid-template-columns:1fr 2.15fr;gap:24px;align-items:center}
+#bars {display:grid;gap:19px}
+.bar {display:grid;align-items:center;grid-template-columns:105px 1fr 58px;gap:10px;font-size:13px}
+.bar div {background:var(--bg-canvas)}
+.bar i {display:block;background:var(--accent-primary);height:9px}
+.bar code {font-weight:600;text-align:right}
+.distribution th,.distribution td,#orders td,.guide td {padding:9px 10px}
+.distribution th small {font-size:12px}
+.exports {display:flex;gap:7px}
+#orders tr {cursor:pointer}
+#orders img {width:96px;height:54px;object-fit:cover;margin:auto;border-radius:3px}
+#orders button {width:auto}
+#orders .toggle {padding:4px 9px;color:#155eef;font-weight:500}
+#orders .done {color:#15803d}
+#upload label {font-size:13px}
+#canvas {cursor:default;touch-action:auto}
+.guide table {margin-top:12px}
+@media(max-width:1150px) {
+  .analysis {padding:14px}
+  .metrics strong {font-size:15px}
+  .distribution {grid-template-columns:1fr 2fr;gap:12px}
+}
+@media(max-width:1000px) {
+  .distribution {grid-template-columns:1fr;gap:20px}
+  #bars {gap:13px}
+  .samples img {height:72px}
+  .targets {max-height:220px}
+}
+@media(max-width:760px) {
+  .samples img {height:48px}
+  .samples {gap:6px}
+  .sample-label {padding:4px}
+  .switch button {padding:5px 4px}
+  .viewer-head {gap:6px;margin-bottom:7px}
+  .reading {margin-top:10px}
+  .metrics div+div {padding-left:6%}
+  .title {gap:8px}
+  .issue {gap:6px}
+  .bar {grid-template-columns:101px 1fr 54px;gap:7px}
+  .distribution th,.distribution td,#orders td {padding:7px}
+  .device {display:none}
+  #legend {right:5px;bottom:5px;padding:2px 6px;font-size:11px}
+  #groups {width:100%}
+}
+@media(max-width:760px) {
+  #benchmark {font-size:12px}
+  .scroll :is(table,tbody,tr,td) {display:block;white-space:normal}
+  .scroll thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scroll tr {display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:12px 4px;border-top:1px solid var(--border-hairline)}
+  .scroll td,#orders td {border:0;text-align:left;min-width:0;padding:0;overflow-wrap:anywhere}
+  .scroll td:before {display:block;font:12px/1.6 "Microsoft YaHei",sans-serif;color:var(--text-secondary);content:attr(data-label)}
+  #stats td:nth-child(3) {grid-column:1/-1}
+  #stats td:nth-child(4) {grid-column:2;grid-row:2}
+  #stats td:nth-child(2) {grid-row:2}
+  #stats td:first-child {grid-column:1/-1;color:var(--accent-primary);font-weight:600}
+  #stats td:first-child:before,#orders td:first-child:before,#orders td:last-child:before {display:none}
+  #orders td:last-child {align-self:center}
+  #orders .toggle {padding:6px;background:white;border:1px solid var(--border-hairline);border-radius:4px}
+}

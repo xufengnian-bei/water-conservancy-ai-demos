@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-05 水尺水位 AI 识别与校核 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="gauge.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="../index.html" class="home" title="返回门户首页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true" class="mark">
+  <rect x="1" y="1" width="34" height="34" rx="4" fill="#155EEF"/>
+  <path d="M10 19V6h16v13M15 6v5m6-5v8" stroke="white" stroke-width="2"/>
+  <path d="M5 22q3-3 7 0t7 0t7 0t5 0M5 27q3-3 7 0t7 0t7 0t5 0" stroke="white" stroke-width="2"/>
+</svg>
+算法能力库</a><span class="slash">/</span>
+  <h1><code>ALG-05</code> 水尺水位 AI 识别与校核</h1>
+  <span class="device">SegFormer-B0 · RTX 5090 预计算</span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="工作台">
+<a href="#monitor">三源校核</a><a href="#cases">工况验证</a><a href="#calibrate">虚拟水尺<span class="long">标定</span></a><a href="#ledger">校核台账</a>
+</nav></div>
+<main class="wrap board">
+<section id="monitor">
+ <div class="panel plot">
+  <div class="between plot-title">
+   <h2>三源水位叠加比对 <small>水位 / m</small></h2>
+   <div class="legend"><span class="cam">前端球机</span><span class="ai">中心 AI</span><span class="rtu">RTU 水位计</span><span class="band">±2 cm 容差带</span></div>
+   <button class="alarm" id="jump" title="定位下一次超差"></button>
+  </div>
+  <canvas id="curve" role="slider" tabindex="0" aria-label="按左右方向键选择时段" aria-valuemin="0" aria-valuemax="23"></canvas>
+  <div class="between note"><small>24 时段演练 · 实拍水面位移与降照，中心 AI 逐帧推理，球机与 RTU 为模拟输入</small><small>点击曲线切换画面</small></div>
+ </div>
+ <div class="columns">
+  <article class="panel viewer">
+   <div class="between viewer-head"><div class="switch" id="views"><button>原始画面</button><button>增强与水线</button><button>虚拟水尺网格</button></div><small>1920 × 1080 px</small></div>
+   <figure><img id="photo" class="preview" alt="Kollau 水尺演练画面"><svg id="overlay" class="overlay" viewBox="0 0 1920 1080" aria-hidden="true"></svg><div class="stamp"><time id="hour"></time>　<span id="light"></span></div></figure>
+   <div class="between transport"><button id="prev" aria-label="上一时段">‹</button><input id="seek" aria-label="演练时段" type="range" min="0" max="23"><button id="next" aria-label="下一时段">›</button><code id="count"></code></div>
+  </article>
+  <aside class="panel analysis">
+   <div class="between"><h2>同断面校核结果</h2><span id="state" class="badge"></span></div>
+   <div class="between reading"><div><small>中心 AI 水位</small><div class="score" id="level"></div></div><div class="designation"><small>最大互差</small><div id="diff" class="score"></div></div></div>
+   <div class="ruler"><i></i><b id="needle"></b></div><div class="ticks"><span>0 cm</span><span>2 cm</span><span>4 cm</span><span>6 cm</span></div>
+   <div id="advice"></div>
+   <table><thead><tr><th>数据来源</th><th>水位 (m)</th><th>相对 AI (cm)</th></tr></thead><tbody id="values"></tbody></table>
+   <div class="metrics" id="metrics"></div>
+   <div class="between"><small>全时段校核台账</small><div class="downloads"></div></div>
+  </aside>
+ </div>
+</section>
+<section id="cases" hidden>
+ <div class="columns"><article class="panel">
+  <div class="between viewer-head"><h2>复杂工况验证</h2><small>1920 × 1080 px · CUDA 实测</small></div>
+  <figure id="compare">
+   <img class="preview" id="after" alt="处理后"><svg class="overlay" id="caseMark" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+   <img class="preview" id="before" alt="原始画面"><span class="stamp">处理前</span><span class="stamp right">处理后</span><i id="divider"></i>
+   <input type="range" id="wipe" aria-label="处理前后对比" value="36">
+  </figure>
+  <p class="caption">左右拖动分界线对比原图与处理结果。点击下方样本切换工况。</p>
+  <div class="samples" id="samples" style="--count:5"></div>
+ </article><aside class="panel analysis">
+  <div class="between"><h2 id="caseTitle"></h2><span id="pass" class="badge"></span></div>
+  <div class="reading"><small>中心 AI 水位</small><div class="score" id="caseLevel"></div></div>
+  <div class="metrics" id="caseStats"></div>
+  <table><tbody id="calInfo"></tbody></table>
+  <p class="hint" id="explainer"></p>
+  <p class="hint">误差按人工标注的局部水线换算。水花遮挡和视角会影响标注，现场精度需同步仪器复核。</p>
+ </aside></div>
+</section>
+<section id="calibrate" hidden>
+ <div class="columns"><article class="panel">
+  <div class="between viewer-head"><h2>两点标定与水线定位</h2><button class="primary" id="upload">上传本地图片</button><input type="file" id="file" accept="image/*" hidden></div>
+  <canvas id="local" aria-label="点击两个基准刻度和水线"></canvas>
+  <div class="between"><small id="size"></small><button class="action" id="example">恢复实拍样本</button></div>
+ </article><aside class="panel analysis">
+  <div class="between"><h2>虚拟水尺标定</h2><small>浏览器本地试算</small></div>
+  <p class="hint">输入两个刻度的高程，在图上依次点击对应的上基准、下基准与水线。可点击下方定位按钮重选任一点。</p>
+  <div id="points"></div>
+  <div class="between"><button id="clear" class="action">清空标记</button><small id="ratio"></small></div>
+  <p id="error" role="status"></p>
+  <div class="reading"><small>试算水位高程</small><div class="score" id="trial">—</div></div>
+  <p class="hint">样本可选 6.4 m 与 6.3 m 两条横线。请使用竖直、正视的标尺，纵向比例近似恒定。图片仅在本机处理，本页不运行分割模型。</p>
+ </aside></div>
+</section>
+<section id="ledger" hidden class="panel">
+ <div class="between"><h2>三源校核台账</h2><div class="downloads"></div></div>
+ <p class="caption">24 时段演练 · 点击任意行回看画面。下表列出各源水位与两两绝对偏差。</p>
+ <div class="scroll"><table><thead><tr><th>时段</th><th>球机 (m)</th><th>中心 AI (m)</th><th>RTU (m)</th><th>球机 / AI (cm)</th><th>AI / RTU (cm)</th><th>球机 / RTU (cm)</th><th>最大互差 (cm)</th><th>判定</th><th>值守建议</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<details class="guide"><summary>校核规则、标定依据与影像来源</summary>
+<p>相同高程基准下，三组两两绝对差的最大值 ≤ 2 cm 时判为检验一致。蓝色容差带以中心 AI 为基准，带内两端仍可能相差超过 2 cm。红底标记实际超差时段。归因仅供复核。</p>
+<p>SegFormer-B0 分割水体，结合尺面颜色、刻度周期、水平中值和走廊边界定位水线。高程按基准像素与每厘米像素数换算。单帧计时包含预处理、模型与读数，排除模型加载、预热和图像读写。预览图经压缩。</p>
+<p id="credits"></p>
+</details>
+</main>
+<footer class="wrap"><span>水位识别用于辅助值守，调度前请核对现场仪表与人工读数。</span><a href="../index.html">返回算法能力库</a></footer>
+<script src="data.js"></script><script src="workbench.js"></script>
+</body></html>

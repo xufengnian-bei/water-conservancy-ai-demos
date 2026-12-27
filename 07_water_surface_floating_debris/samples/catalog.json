@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ferry",
+    "name": "渡口植群",
+    "location": "孟加拉国 · 库尔纳，拜拉布河",
+    "expected": "水葫芦",
+    "width": 1536,
+    "district": "杭州市 · 上城区",
+    "basin": "钱塘江流域",
+    "segment": "江滨东段",
+    "small_boxes": [
+      [
+        1416,
+        779,
+        92,
+        56
+      ]
+    ],
+    "author": "TanvirSdq",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Passengers_under_umbrella_on_wooden_ferry_boat_Bhairab_River_Khulna.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Passengers_under_umbrella_on_wooden_ferry_boat_Bhairab_River_Khulna.jpg",
+    "sha256": "3a0338e8c39489bba2b544a73f1acf38af41c6c3b0a77dbe116f3dc10039fa78"
+  },
+  {
+    "id": "island",
+    "name": "零星漂株",
+    "location": "印度 · 迪布鲁格尔，布拉马普特拉河",
+    "expected": "水葫芦",
+    "width": 1280,
+    "district": "湖州市 · 吴兴区",
+    "basin": "太湖流域",
+    "segment": "湖口北段",
+    "small_boxes": [
+      [
+        514,
+        725,
+        90,
+        51
+      ]
+    ],
+    "author": "AjayDas",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_Hyacinth_floating_in_Brahmaputra_River_near_Paltan_Bazar,_Dibrugarh.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Water_Hyacinth_floating_in_Brahmaputra_River_near_Paltan_Bazar%2C_Dibrugarh.jpg",
+    "sha256": "a655cd353404b002bc4404b2d1a04820d63cfd8b48a9fa65462ce1b0110ed051"
+  },
+  {
+    "id": "bottle",
+    "name": "浅滩塑料瓶",
+    "location": "河道浅滩 · 原作者未标地点",
+    "expected": "塑料垃圾",
+    "width": 1280,
+    "district": "湖州市 · 吴兴区",
+    "basin": "太湖流域",
+    "segment": "滨水南段",
+    "small_boxes": [],
+    "author": "Ivan Radic",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_clear_plastic_bottle_floating_in_the_shallow_end_of_a_river_(51145066735).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Close-up_of_a_clear_plastic_bottle_floating_in_the_shallow_end_of_a_river_%2851145066735%29.jpg",
+    "sha256": "0632f130018babc6ab473e81aade475f7683f92222a2acdfeeecea2e3c620bc5"
+  },
+  {
+    "id": "lilies",
+    "name": "河道睡莲",
+    "location": "爱尔兰 · 恩尼斯，弗格斯河",
+    "expected": "水生植物",
+    "width": 1280,
+    "district": "温州市 · 鹿城区",
+    "basin": "瓯江流域",
+    "segment": "南岸中段",
+    "small_boxes": [],
+    "author": "Joseph Mischyshyn",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ennis_-_Mill_Road_Bridge_-_Water_Lilies_in_South_Channel_of_River_Fergus_-_geograph.org.uk_-_3070255.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Ennis_-_Mill_Road_Bridge_-_Water_Lilies_in_South_Channel_of_River_Fergus_-_geograph.org.uk_-_3070255.jpg",
+    "sha256": "3ebbde635155fbfa7241b74bff9c42ba24bdf30196be72798c9b2988289aef5d"
+  },
+  {
+    "id": "bend",
+    "name": "河湾浮叶",
+    "location": "英国 · 罗瑟河弯道",
+    "expected": "水生植物",
+    "width": 1024,
+    "district": "杭州市 · 上城区",
+    "basin": "太湖流域",
+    "segment": "运河东段",
+    "small_boxes": [],
+    "author": "Christine Johnstone",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Water_lilies_on_a_River_Rother_bend_-_geograph.org.uk_-_3560367.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Water_lilies_on_a_River_Rother_bend_-_geograph.org.uk_-_3560367.jpg",
+    "sha256": "6d132cb82ffc471226c849d40436e5c95df725142693aee228e616f18d57f475"
+  },
+  {
+    "id": "clear",
+    "name": "平静河面",
+    "location": "英国 · 伦敦，泰晤士河",
+    "expected": "正常",
+    "width": 1280,
+    "district": "温州市 · 鹿城区",
+    "basin": "瓯江流域",
+    "segment": "江滨西段",
+    "small_boxes": [],
+    "author": "The wub",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thames_sunset_from_Barnes_-_2023-01-21.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Thames_sunset_from_Barnes_-_2023-01-21.jpg",
+    "sha256": "5b25e4ec672847cd3e496c43ba64993c4a23a771ddd4486bca2d9d27a18633af"
+  }
+]

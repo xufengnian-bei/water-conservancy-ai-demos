@@ -1,0 +1,55 @@
+#screen {margin:0;max-height:none;cursor:default;touch-action:auto}
+.nav a:last-child {margin-left:auto}
+.nav a span {margin-left:-3px}
+.columns {align-items:stretch}
+.caption {flex-wrap:wrap}
+.caption b {color:var(--text-primary);font-size:14px}
+.sample-label {padding:6px;text-align:center}
+.sample-label code {font-size:11px}
+.samples img {height:55px}
+.analysis {padding:17px 19px}
+.designation small {display:block}
+#ruler {position:relative;height:8px;background:#e8edf3;margin:14px 0 5px}
+#ruler i {display:block;height:100%;background:#155eef}
+#ruler b {position:absolute;top:-4px;height:16px;width:2px;background:#142030}
+.metrics {margin:15px 0 18px}
+.metrics strong {font-size:17px}
+.metrics div+div {padding-left:12px}
+table {margin-top:10px}
+td,th {padding:8px 4px}
+tbody tr {cursor:pointer}
+.selected {color:#155eef;background:#eef4ff}
+tbody .selected:hover {background:#eef4ff}
+.ticket {margin:20px 0 8px}
+.ticket code {color:#1d4ed8}
+#gps {font:13px/1.6 var(--mono);color:var(--text-secondary)}
+.hint {margin-top:7px}
+.exports {display:flex;gap:10px;align-items:center;margin-top:15px;flex-wrap:wrap}
+.exports button {padding:8px 15px}
+.ledger,.cooperation {margin-top:16px}
+.ledger .between {flex-wrap:wrap}
+.scroll {overflow-x:auto}
+.ledger td {padding:10px}
+.matrix {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.matrix div+div {border-left:1px solid var(--border-hairline);padding-left:16px}
+.matrix code {color:var(--accent-primary);margin-right:5px}
+.matrix p {color:var(--text-secondary);font-size:13px;margin-top:6px;line-height:1.8}
+#credits td {white-space:normal;font-family:inherit;cursor:auto}
+#credits td:first-child,#credits td:last-child {white-space:nowrap}
+#cut {width:100%;accent-color:var(--accent-primary)}
+#local {cursor:default;touch-action:auto}
+#filename {overflow-wrap:anywhere}
+@media(max-width:760px) {
+  .matrix {grid-template-columns:1fr}
+  .matrix div+div {border-left:none;border-top:1px solid var(--border-subtle);padding:10px 0 0}
+  .analysis {padding:14px}
+  .samples .sample-label {display:grid;justify-content:center}
+  .metrics strong {font-size:15px}
+  .metrics div+div {padding-left:7px}
+  .nav a:last-child {margin-left:0}
+  .nav a {border-radius:0}
+  #credits td {min-width:170px}
+  .exports {gap:7px}
+  .exports button {padding:7px 10px}
+  #view {font-size:12px}
+}

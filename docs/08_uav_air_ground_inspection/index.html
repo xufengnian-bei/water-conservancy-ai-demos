@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALG-08 无人机空地协同识别 · 水利智能监测算法能力库</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="inspection.css">
+<script defer src="data.js"></script><script defer src="inspection.js"></script><script defer src="preview.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="home" href="../index.html"><img class="mark" width="30" src="../favicon.svg" alt="">算法能力库</a>
+<span class="slash">/</span><h1><code>ALG-08</code> 无人机空地协同识别</h1>
+<span class="device">Grounding DINO · CLIP · SegFormer　/　RTX 5090</span>
+</div></header>
+<div class="nav"><nav class="wrap" aria-label="识别模式">
+<a href="#thermal"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>红外热成像<span class="long"> · 采砂船识别</span></a>
+<a href="#visible"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>高空可见光<span class="long"> · 岸线工程机械</span></a>
+<a href="#upload"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg>在线传图试算</a>
+</nav></div>
+<main class="wrap board">
+<div id="monitor">
+<div class="columns">
+<section class="panel">
+<div class="between viewer-head"><div class="switch" id="views"><button>原始画面</button><button>检测框</button><button id="layer">热源叠图</button></div><small id="size"></small></div>
+<figure><canvas id="screen" class="preview" aria-label="当前航点影像与目标定位"></canvas></figure>
+<div class="between caption"><b id="scene"></b><span id="view"></span></div>
+<div class="samples" id="samples" style="--count:6" aria-label="实拍样本"></div>
+</section>
+<aside class="panel analysis" aria-live="polite">
+<div class="between"><h2>目标识别结果</h2><small>RTX 5090 实测预计算</small></div>
+<div class="reading between"><div><small id="label"></small><div class="score"><span id="height"></span><small> px</small></div></div>
+<div class="designation"><b id="badge" class="badge"></b><small>高度门槛 ≥ 20 px</small></div></div>
+<div id="ruler"><i></i><b></b></div><div class="ticks" id="ticks"></div>
+<div class="metrics" id="metrics"></div>
+<div class="between"><h2>本航点目标</h2><small id="hint"></small></div>
+<table><thead><tr><th>序号</th><th>类别</th><th>框高</th><th>置信度</th><th>达标</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="between ticket"><h2>空地协同核查单</h2><code id="wp"></code></div>
+<p id="gps"></p><p class="hint" id="advice"></p>
+<div class="exports"><button id="json" class="primary">导出 JSON</button><button id="csv" class="action">导出 CSV</button><small>包含本航点全部目标</small></div>
+</aside></div>
+<section class="panel ledger">
+<div class="between"><h2>航点核查台账</h2><small id="summary"></small></div>
+<div class="scroll"><table><thead><tr><th>模拟航点</th><th>公开实拍</th><th>模态</th><th>检出数</th><th>框高范围</th><th>高度达标</th><th>推理耗时</th><th>核查状态</th></tr></thead><tbody id="log"></tbody></table></div>
+</section>
+</div>
+<div class="columns" id="trial" hidden>
+<section class="panel">
+<div class="between viewer-head"><h2>在线传图试算</h2><div class="switch" id="inputMode"><button aria-pressed="true">红外热成像</button><button>可见光</button></div></div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<button class="drop" id="pick"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v5h18v-5"/></svg><strong>选择或拖入巡检影像</strong><span>JPEG、PNG 或 WebP · 仅在本机处理</span></button>
+<canvas id="local" hidden></canvas><div class="between caption"><span id="filename"></span><button class="action" id="replace" hidden>重新选图</button></div>
+<p id="error" role="alert"></p>
+</section>
+<aside class="panel analysis">
+<div class="between"><h2>候选区域预览</h2><small class="local">浏览器端轻量估算</small></div>
+<div class="reading score"><span id="amount">—</span><small> 处</small></div>
+<label class="between" for="cut">显著性分位 <code id="cutValue">96%</code></label>
+<input id="cut" type="range" min="85" max="99" value="96">
+<p class="hint" id="method"></p>
+<p class="hint">预览长边最多 1280 px，框高换算至原图。最多显示 20 个候选，橙框表示高度不足 20 px。上传图不执行神经网络推理，不生成执法核查单。完整识别请使用本地 Gradio。</p>
+<table><thead><tr><th>编号</th><th>框宽</th><th>框高</th><th>高度校验</th></tr></thead><tbody id="estimates"></tbody></table>
+</aside></div>
+<section class="panel cooperation">
+<h2>专项合作能力矩阵</h2>
+<div class="matrix">
+<div><h3><code>01</code> 夜间采砂执法</h3><p>热像定位船只，联动可见光复拍船号和采砂设备，交由水上巡查组核验许可。</p></div>
+<div><h3><code>02</code> 岸线违建复核</h3><p>沿岸追踪施工机械，将作业位置与管理边界、审批范围叠合后安排地面复核。</p></div>
+<div><h3><code>03</code> 险工险段巡查</h3><p>按固定航线复拍堤岸，结合地面测点比对异常热区及施工扰动变化。</p></div>
+</div>
+</section>
+<details class="guide" id="sources"><summary>检测依据、验证范围与影像许可</summary>
+<p>Grounding DINO 提供定位框和检测置信度。热像按白热亮度提取局部显著连通域，CLIP 复核船只语义，过滤框高不足 20 px 的目标。橙色是相对亮区，峰值为 0–255 灰度索引，不能据此确定温度或主机位置。可见光以 CLIP 辅助分类，蓝色标示 SegFormer 识别的水域。置信度不代表违法概率。</p>
+<p id="evaluation"></p>
+<p>MassMIND 为水面视角长波红外实拍，限非商业使用。可见光来自 Wikimedia Commons，含航拍和岸基对照。各图经缩放、转码或标绘，衍生物沿用各自许可。所有航点坐标均为模拟，与拍摄地点无关。</p>
+<div class="scroll"><table><thead><tr><th>原作</th><th>作者</th><th>许可</th></tr></thead><tbody id="credits"></tbody></table></div>
+</details>
+</main>
+<footer class="wrap">检测结果仅供巡查初筛。采砂或施工是否合法须结合现场证据与许可核实。<a href="../index.html">返回算法能力库</a></footer>
+</body></html>

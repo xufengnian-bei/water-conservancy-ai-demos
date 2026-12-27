@@ -1,0 +1,74 @@
+[
+  {
+    "id": "offshore",
+    "title": "波士顿港 · 航行船只",
+    "mode": "thermal",
+    "view": "水面视角 · 长波红外",
+    "author": "S. Nirgudkar, M. DeFilippo, M. Sacarny, M. Benjamin & P. Robinette · MassMIND",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://github.com/uml-marine-robotics/MassMIND",
+    "url": "https://raw.githubusercontent.com/uml-marine-robotics/MassMIND/8e6912a9dd9133c88c1b2894c44611e23a6b2301/Images/a1635452627_010979.png",
+    "sha256": "df0700bbdec227772a2cfe3c69415310d9c8fbf7c8c5382cd114708f43a5bda1"
+  },
+  {
+    "id": "close",
+    "title": "波士顿港 · 近景船体",
+    "mode": "thermal",
+    "view": "水面视角 · 长波红外",
+    "author": "S. Nirgudkar, M. DeFilippo, M. Sacarny, M. Benjamin & P. Robinette · MassMIND",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "source": "https://github.com/uml-marine-robotics/MassMIND",
+    "url": "https://raw.githubusercontent.com/uml-marine-robotics/MassMIND/8e6912a9dd9133c88c1b2894c44611e23a6b2301/Images/a1571161484_881385.png",
+    "sha256": "3cca02cb713f0c6f9194381214e4b58f899ac71999c4323b26fd67f8f85e6adb"
+  },
+  {
+    "id": "gardon",
+    "title": "加尔东河 · 堰坝施工",
+    "mode": "visible",
+    "view": "航拍 · 可见光",
+    "author": "© Raimond Spekking (via Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Construction_works_on_the_weir_in_river_Gardon%2C_Remoulins%2C_d%C3%A9partement_Gard_-_aerial_view-0593.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Construction_works_on_the_weir_in_river_Gardon%2C_Remoulins%2C_d%C3%A9partement_Gard_-_aerial_view-0593.jpg",
+    "sha256": "ffcc76b638f8f0c2c154c663f226b656f7f1e50b7e4e041b95742c807ad21e10"
+  },
+  {
+    "id": "works",
+    "title": "加尔东河 · 岸坡作业",
+    "mode": "visible",
+    "view": "航拍 · 可见光",
+    "author": "© Raimond Spekking (via Wikimedia Commons)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Construction_works_on_the_weir_in_river_Gardon%2C_Remoulins%2C_d%C3%A9partement_Gard_-_aerial_view-0595.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Construction_works_on_the_weir_in_river_Gardon%2C_Remoulins%2C_d%C3%A9partement_Gard_-_aerial_view-0595.jpg",
+    "sha256": "e003a1136756c6ad99d09915591c00cd74482adfeaeffcb8ab18bff1e36d266a"
+  },
+  {
+    "id": "avocet",
+    "title": "朗斯通港 · 采砂船",
+    "mode": "visible",
+    "view": "岸基视角 · 可见光",
+    "author": "David Martin",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sand_dredger_Ai_Avocet_leaving_Langstone_Harbour_-_geograph.org.uk_-_7615788.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Sand_dredger_Ai_Avocet_leaving_Langstone_Harbour_-_geograph.org.uk_-_7615788.jpg",
+    "sha256": "b2a9767882e4ee376342af77a3155b214803542b2890316d097236e7f274d80b"
+  },
+  {
+    "id": "tug",
+    "title": "梅德韦河 · 码头与拖船",
+    "mode": "visible",
+    "view": "航拍 · 可见光",
+    "author": "Stephen Kennard",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Sun_Pier_and_steam_tug_Challenge%2C_Chatham%2C_Kent%2C_6_April_2026.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Aerial_view_of_Sun_Pier_and_steam_tug_Challenge%2C_Chatham%2C_Kent%2C_6_April_2026.jpg",
+    "sha256": "71b5cd97ad95118e2ae27ce399465439eac89f54189e12189cd76597d2845feb"
+  }
+]
